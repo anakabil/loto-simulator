@@ -565,6 +565,148 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
 .kh-foot{margin-top:11px;font-size:12px;color:var(--muted);text-align:center}
 @media (max-width:640px){.kh-grid{grid-template-columns:1fr}.kh-r{grid-template-columns:108px 1fr}}
 @media (prefers-reduced-motion: reduce){#keyhelp.kin{animation:none}}
+/* ===================== v3.8: klasemen per misi dan perbaikan tampilan ===================== */
+.nw{white-space:nowrap}
+.lnk{background:none;border:none;color:#b3d3ff;cursor:pointer;font:inherit;font-size:13px;padding:2px 0;text-decoration:underline;text-underline-offset:2px}
+.lnk{text-align:left}.lnk:hover{color:#fff}.lnk:focus-visible{outline:2px solid var(--yellow);outline-offset:2px;border-radius:3px}
+.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{color:#ffb3ae;border-color:rgba(216,52,44,.45)}.btn.danger:hover{background:rgba(216,52,44,.16)}
+/* layar judul: cegah meluber di ponsel */
+.tbrand,.tmenu{min-width:0}
+@media(max-width:860px){.tcard{grid-template-columns:minmax(0,1fr)}}
+@media(hover:none) and (pointer:coarse){.tkeys{display:none}}
+/* konfigurasi: tombol rata kanan, tata letak ponsel */
+.cfg-row>.btn{grid-column:-2/-1}
+@media(max-width:620px){
+  .cfg-row{grid-template-columns:minmax(0,1fr) auto}
+  .cfg-row>label{grid-column:1;grid-row:1}
+  .cfg-row>.btn{grid-column:2;grid-row:1}
+  .cfg-row>.cfg-val{grid-column:1/-1;grid-row:2;text-align:left;min-width:0}
+  .cfg-row.rng>.cfg-val{grid-column:2;grid-row:1;text-align:right}
+  .cfg-row.rng>input[type=range]{grid-column:1/-1;grid-row:2}
+}
+/* ruang layar ponsel */
+@media(max-width:560px){
+  .screen{padding:16px 12px 84px}
+  .card{padding:20px 16px}.card h2{font-size:30px}
+  .wcard{padding:24px 20px}
+  .cr-dev .nlogo img{height:auto;width:min(300px,calc(100vw - 92px))}
+  .brief-head{gap:12px}.brief-head .mc-icon{width:76px;height:66px}.brief-head h2{font-size:27px}
+  .brief-sector{display:block;margin:3px 0 0}
+  .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;align-items:end}
+  .sum .big{font-size:48px}.sum .big[style]{font-size:30px!important}.sum .grade{font-size:22px}
+  #brief .act-bar .ib-row,#debrief .act-bar .ib-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}#brief .act-bar .ib,#debrief .act-bar .ib{width:auto;min-width:0}
+  #brief .act-bar .ib-main,#debrief .act-bar .ib-main{width:100%}
+  .dash-ib{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%}.dash-ib .ib{width:auto;min-width:0}.dash-ib .ib-l{font-size:10.5px}
+  .user-card{flex-wrap:wrap}.user-card .stats{margin-left:0;padding:10px 0 0;border-left:none;border-top:1px solid var(--line);width:100%;justify-content:space-around}
+}
+/* klasemen */
+#records .rec-card{width:min(1220px,100%)}
+.rec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+.rec-head h2{margin:0}
+.rec-head p.small{margin:6px 0 0;max-width:78ch;font-size:13px;line-height:1.5;color:var(--muted)}
+.rec-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rec-co{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.rec-co select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9d3dd' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid rgba(255,255,255,.16);color:#eef2f5;border-radius:8px;padding:8px 30px 8px 12px;font:600 13.5px var(--font);max-width:260px;cursor:pointer}
+.rec-co select:disabled{opacity:.45;cursor:not-allowed}
+.rec-co select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.rec-co select option{background:#141c27;color:#eef2f5}
+.rec-tabs{margin:14px 0 12px;gap:6px}
+.rec-tabs .chip-f{padding:7px 14px;font-size:13.5px}
+.rec-tabs .sep{width:1px;background:rgba(255,255,255,.16);margin:4px 4px}
+.chip-f:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media(max-width:620px){.rec-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 4px}.rec-tabs::-webkit-scrollbar{display:none}.rec-tabs .chip-f{flex:none}}
+.rec-scope{font-size:13px;color:#d7dee6;background:rgba(74,143,224,.12);border:1px solid rgba(74,143,224,.35);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.rec td{vertical-align:middle}
+table.rec td.who{min-width:170px}table.rec th{white-space:nowrap}
+table.rec td.who small,table.rec td small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:1px;font-family:var(--font)}
+table.rec th.c,table.rec td.c{text-align:center}
+table.rec th.r,table.rec td.r{text-align:right}
+table.mx th.mh{text-align:center;padding:6px 2px}
+table.mx th.mh button{background:none;border:none;color:var(--muted);font:600 13px var(--font-h);letter-spacing:.06em;cursor:pointer;padding:3px 5px;border-radius:6px}
+table.mx th.mh button:hover,table.mx th.mh button:focus-visible{color:#fff;background:rgba(255,255,255,.1);outline:none}
+table.mx td.mc{text-align:center;padding:6px 2px}
+.sc{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:26px;padding:0 6px;border-radius:7px;font:700 14px var(--font-h);position:relative;cursor:default}
+.sc.none{color:rgba(255,255,255,.28);font-weight:500}
+.sc.top:after,.rec-legend i.dot{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d1,#f5c400 60%,#b07800);box-shadow:0 0 0 2px #151e2b}
+.rec-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:var(--muted);align-items:center}
+.rec-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.rec-legend i.dot{position:relative;top:0;right:0;border-radius:50%;box-shadow:none}
+@media(max-width:900px){
+  table.mx th:nth-child(-n+2),table.mx td:nth-child(-n+2){position:sticky;background:#151e2b;z-index:1}
+  table.mx th:nth-child(1),table.mx td:nth-child(1){left:0;min-width:42px;width:42px}
+  table.mx th:nth-child(2),table.mx td:nth-child(2){left:42px;box-shadow:6px 0 8px -6px rgba(0,0,0,.6)}
+  table.mx tr.me td:nth-child(-n+2){background:#2b2f27}
+}
+.rec-mhead{display:flex;align-items:center;gap:14px;margin:2px 0 12px}
+.rec-mhead .mc-icon{width:74px;height:64px;flex:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}.rec-mhead .mc-icon svg{width:100%;height:100%;overflow:visible}
+.rec-mhead h3{margin:2px 0 0;font:600 26px/1.1 var(--font-h)}
+.rec-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:10px;margin-bottom:14px}
+.rec-stats>div{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;min-width:0}
+.rec-stats b{display:block;font:700 28px/1.05 var(--font-h);color:#fff}
+.rec-stats span{font-size:12px;color:var(--muted);line-height:1.35}
+.dist{display:flex;height:9px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.08);margin:8px 0 8px}
+.dist i{display:block;height:100%}
+@media(max-width:860px){.rec-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.rec-stats>div:last-child{grid-column:1/-1}}
+.podium{display:flex;justify-content:center;gap:12px;align-items:flex-end;margin:4px 0 16px}
+.pd{flex:1 1 0;max-width:330px;min-width:0;border-radius:14px;padding:14px 14px 12px;text-align:center;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.pd.p1{order:2;padding-top:22px;padding-bottom:18px;border-color:rgba(245,196,0,.55);background:linear-gradient(180deg,rgba(245,196,0,.2),rgba(245,196,0,.04));box-shadow:0 12px 30px rgba(245,196,0,.12)}
+.pd.p2{order:1}.pd.p3{order:3}
+.pd .md{width:40px;height:40px;margin:0 auto 8px;font-size:18px;font-family:var(--font-h)}
+.pd.p1 .md{width:50px;height:50px;font-size:22px}
+.pd .nm{font-weight:600;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .co{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd .ps{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
+.pd .ps b{font:700 28px var(--font-h);color:#fff}
+.pd.me{box-shadow:0 0 0 2px rgba(245,196,0,.75)}
+.grade.sm{font-size:16px;padding:2px 9px;border-radius:6px}
+@media(max-width:620px){
+  .podium{flex-direction:column;align-items:stretch}
+  .pd{max-width:none;order:0!important;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 12px!important}
+  .pd .md{margin:0;grid-row:1/3;width:38px!important;height:38px!important;font-size:17px!important}
+  .pd .ps{margin:0;grid-row:1/3;grid-column:3}
+  .pd .ps span:last-child{display:none}
+}
+.cov{height:7px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;min-width:90px;margin-top:3px}.cov i{display:block;height:100%;background:linear-gradient(90deg,#ffe27a,#f5c400)}
+.rec-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+div.rec-empty{display:flex;gap:14px;align-items:center;line-height:1.5}
+.rec-empty .ri,.rank-strip .ri{width:44px;height:44px;flex:none;display:block}.rec-empty .ri svg,.rank-strip .ri svg{width:100%;height:100%}
+.rec-print,.rec-sign{display:none}
+/* debrief: posisi klasemen */
+.rank-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 6px;padding:10px 14px;border-radius:14px;border:1px solid rgba(245,196,0,.35);background:linear-gradient(90deg,rgba(245,196,0,.14),rgba(245,196,0,.03))}
+.rank-strip .rt{flex:1;min-width:200px;font-size:14.5px;line-height:1.45;color:#e6ecf2}
+.rank-strip .rt b{color:#fff}.rank-strip .rt small{color:var(--muted);font-size:12.5px}
+.pb{display:inline-block;font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--green);color:#04120a;margin-left:8px;vertical-align:1px}
+/* daftar misi: peringkat pada kartu */
+.mc-rank{font-size:12.5px;color:var(--muted);position:relative;z-index:1;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;margin-top:-4px}
+.mc-rank .lnk{font-size:12.5px}
+/* cetak klasemen */
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body.printing-rec{height:auto!important;overflow:visible!important;background:#fff!important}
+  body.printing-rec>*{display:none!important}
+  body.printing-rec>#records{display:block!important;position:static!important;padding:0!important;background:none!important;overflow:visible!important}
+  body.printing-rec #records .rec-card{background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;width:100%!important;max-width:none!important;color:#111}
+  body.printing-rec #records .rec-tools,body.printing-rec #records .rec-tabs,body.printing-rec #records .row,body.printing-rec #records .rec-head,body.printing-rec #records .mc-icon,body.printing-rec #records .lnk,body.printing-rec #records .rec-legend span:last-child{display:none!important}
+  body.printing-rec #records .rec-print{display:block;margin-bottom:10px;border-bottom:2px solid #111;padding-bottom:6px;color:#111}
+  body.printing-rec .ph-t{font:700 20px var(--font-h)}body.printing-rec .ph-s{font-size:11px;color:#444}
+  body.printing-rec #records h3,body.printing-rec #records b,body.printing-rec #records td,body.printing-rec #records th,body.printing-rec #records p,body.printing-rec #records small,body.printing-rec #records .rec-stats span,body.printing-rec #records .rec-legend,body.printing-rec #records .rec-scope,body.printing-rec #records .brief-sector,body.printing-rec #records .pd .co,body.printing-rec #records .pd .ps{color:#111!important}
+  body.printing-rec #records .brief-code{color:#7a5a00!important}
+  body.printing-rec #records .dl th,body.printing-rec #records .dl td{border-top:1px solid #bbb;padding:4px 5px;font-size:11px}
+  body.printing-rec #records table.mx th.mh button{color:#111;font-size:11px;padding:0}
+  body.printing-rec #records .rec-stats>div,body.printing-rec #records .pd,body.printing-rec #records .rec-scope{background:none!important;border:1px solid #bbb!important;box-shadow:none!important}
+  body.printing-rec #records table.rec tr.me td{background:none!important}
+  body.printing-rec #records .rnk{border:1px solid #999}
+  body.printing-rec #records .sc,body.printing-rec #records .grade,body.printing-rec #records .rnk,body.printing-rec #records .dist i,body.printing-rec #records .rec-legend i,body.printing-rec #records .cov i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing-rec #records .sc.none{color:#999!important}
+  body.printing-rec #records .sc.top:after{box-shadow:none}
+  body.printing-rec #records .rec-sign{display:flex;gap:40px;margin-top:26px;font-size:12px;color:#111}
+  body.printing-rec #records .rec-sign div{flex:1}body.printing-rec #records .rec-sign span{display:block;border-bottom:1px solid #111;height:34px}
+  body.printing-rec #records tr{break-inside:avoid}
+  body.printing-rec #records table.mx th,body.printing-rec #records table.mx td{position:static!important;box-shadow:none!important}
+}
 </style>
 </head>
 <body>
@@ -652,10 +794,10 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
     </header>
     <div class="dash-bar">
       <div class="filters" id="filters"><button class="chip-f on" data-f="all">Semua misi</button><button class="chip-f" data-f="migas">Migas</button><button class="chip-f" data-f="manufaktur">Manufaktur</button></div>
-      <div class="ib-row dash-ib"><button class="ib sm" id="b-help" title="Instruksi permainan"><span class="ib-ico" data-ico="help"></span><span class="ib-l">Instruksi permainan</span></button><button class="ib sm" id="b-reset" title="Hapus rekor"><span class="ib-ico" data-ico="trash"></span><span class="ib-l">Hapus rekor</span></button><button class="ib sm" id="b-refs" title="Referensi"><span class="ib-ico" data-ico="book"></span><span class="ib-l">Referensi</span></button><button class="ib sm" id="b-title" title="Beranda"><span class="ib-ico" data-ico="home"></span><span class="ib-l">Beranda</span></button></div>
+      <div class="ib-row dash-ib"><button class="ib sm" id="b-help" title="Instruksi permainan"><span class="ib-ico" data-ico="help"></span><span class="ib-l">Instruksi permainan</span></button><button class="ib sm" id="b-rank" title="Klasemen peserta tiap misi"><span class="ib-ico" data-ico="trophy"></span><span class="ib-l">Klasemen</span></button><button class="ib sm" id="b-cfg" title="Konfigurasi"><span class="ib-ico" data-ico="gear"></span><span class="ib-l">Konfigurasi</span></button><button class="ib sm" id="b-refs" title="Referensi"><span class="ib-ico" data-ico="book"></span><span class="ib-l">Referensi</span></button><button class="ib sm" id="b-title" title="Beranda"><span class="ib-ico" data-ico="home"></span><span class="ib-l">Beranda</span></button></div>
     </div>
     <div id="mcards" class="dash-grid"></div>
-    <div class="dash-foot">LOTO Simulator v3.7.1. Urutan misi mengikuti tahapan pengendalian energi OSHA 29 CFR 1910.147 dan ANSI/ASSP Z244.1, dengan konteks regulasi nasional. Simulasi ini alat bantu pelatihan, bukan pengganti prosedur LOTO dan sistem izin kerja spesifik tiap fasilitas. Dimainkan di komputer dengan mouse dan keyboard, atau di ponsel dengan headset VR lewat tombol Mulai di VR.</div>
+    <div class="dash-foot">LOTO Simulator v3.8. Urutan misi mengikuti tahapan pengendalian energi OSHA 29 CFR 1910.147 dan ANSI/ASSP Z244.1, dengan konteks regulasi nasional. Simulasi ini alat bantu pelatihan, bukan pengganti prosedur LOTO dan sistem izin kerja spesifik tiap fasilitas. Dimainkan di komputer dengan mouse dan keyboard, atau di ponsel dengan headset VR lewat tombol Mulai di VR.</div>
   </div>
 </div>
 
@@ -709,6 +851,8 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
     <p>Setiap misi mengikuti urutan pengendalian energi: baca izin kerja, identifikasi seluruh sumber energi, beritahu operator dan pekerja terdampak, shutdown normal, isolasi, pasang gembok dan tag, lepaskan energi tersimpan, verifikasi energi nol, lalu serah terima ke tim kerja. Setelah pekerjaan selesai, misi berlanjut ke fase pengembalian energi dengan urutan yang juga dinilai.</p>
     <h4>Penilaian</h4>
     <p>Skor awal 100. Setiap kesalahan prosedur (tindakan di luar urutan, kesalahan ringan, kejadian berbahaya, atau fatal) menghentikan percobaan; penaltinya 10, 5, 20, atau 30 poin dan terakumulasi sampai misi berhasil diselesaikan. Aksi pengukuran seperti membaca gauge, uji gas, dan uji tester boleh dilakukan kapan saja tanpa penalti, dan hasilnya tersimpan di panel pembacaan instrumen.</p>
+    <h4>Klasemen</h4>
+    <p>Setiap misi yang selesai otomatis tercatat di klasemen dengan rekor terbaik tiap peserta. Klasemen misi diurutkan dari skor tertinggi, waktu tercepat, lalu percobaan paling sedikit. Klasemen umum diurutkan dari jumlah misi selesai, total skor, lalu total waktu, dan memuat skor setiap misi dalam satu tabel. Rekap perusahaan merangkum rata-rata skor, persentase nilai kompeten, dan cakupan misi tiap perusahaan. Klasemen dapat disaring per perusahaan, diunduh sebagai CSV, atau dicetak sebagai bukti pelatihan. Data tersimpan di browser perangkat ini.</p>
     <h4>Checkpoint</h4>
     <p>Setiap misi punya tiga checkpoint: setelah seluruh gembok terpasang, setelah serah terima ke tim kerja, dan setelah gembok dilepas pada fase pengembalian. Bila terjadi kesalahan, percobaan berikutnya dilanjutkan dari checkpoint terakhir, bukan dari awal. Lingkaran checkpoint di kartu langkah menyala saat tercapai, dan langkahnya ditandai di daftar prosedur (Tab).</p>
     <h4>Memilih perangkat LOTO</h4>
@@ -753,14 +897,14 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
       <img class="tlogo" data-logo="loto" alt="LOTO Simulator" width="720" height="651">
       <h1 class="sr">LOTO Simulator</h1>
       <div class="tsub">Simulasi orang pertama pengendalian energi berbahaya di fasilitas migas dan manufaktur</div>
-      <div class="tfoot"><span id="t-user"></span><span class="tby"><span class="nlogo sm"><img data-logo="nusa" alt="Nusa Safety"></span><span>LOTO Simulator v3.7.1<br>dikembangkan oleh PT Nusa Rendra Jayatama</span></span><span class="tkeys">Panah atas dan bawah untuk memilih, Enter untuk membuka</span></div>
+      <div class="tfoot"><span id="t-user"></span><span class="tby"><span class="nlogo sm"><img data-logo="nusa" alt="Nusa Safety"></span><span>LOTO Simulator v3.8<br>dikembangkan oleh PT Nusa Rendra Jayatama</span></span><span class="tkeys">Panah atas dan bawah untuk memilih, Enter untuk membuka</span></div>
     </div>
     <nav class="tmenu" id="tmenu">
       <button class="tbtn primary" id="t-new"><b>Permainan baru</b><span>Peserta baru, mulai dari Misi 01</span></button>
       <button class="tbtn" id="t-cont"><b>Lanjutkan permainan</b><span id="t-cont-s">Belum ada permainan tersimpan</span></button>
       <button class="tbtn" id="t-help"><b>Instruksi permainan</b><span>Kontrol, petunjuk instalasi, mode VR, dan penilaian</span></button>
       <button class="tbtn" id="t-config"><b>Konfigurasi</b><span>Suara, kendali, grafis, dan identitas peserta</span></button>
-      <button class="tbtn" id="t-records"><b>Papan rekor</b><span>Peringkat peserta dan skor terbaik tiap misi</span></button>
+      <button class="tbtn" id="t-records"><b>Klasemen</b><span>Peringkat tiap misi, klasemen umum, dan rekap perusahaan</span></button>
       <button class="tbtn" id="t-credits"><b>Kredit</b><span>Profil Nusa Safety, tim, rujukan, dan aset</span></button>
     </nav>
     
@@ -773,19 +917,19 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
     <div class="cfg">
       <h4>Suara</h4>
       <div class="cfg-row"><label>Semua suara</label><button class="btn" id="c-mute">Aktif</button></div>
-      <div class="cfg-row"><label>Volume utama</label><input type="range" id="c-vol" min="0" max="100" step="5"><span class="cfg-val" id="c-volv">80 %</span></div>
+      <div class="cfg-row rng"><label>Volume utama</label><input type="range" id="c-vol" min="0" max="100" step="5"><span class="cfg-val" id="c-volv">80 %</span></div>
       <div class="cfg-row"><label>Suara dialog</label><span class="cfg-val">rekaman suara personel</span><button class="btn" id="c-vo">Aktif</button></div>
-      <div class="cfg-row"><label>Volume dialog</label><input type="range" id="c-vovol" min="0" max="100" step="5"><span class="cfg-val" id="c-vovolv">100 %</span></div>
+      <div class="cfg-row rng"><label>Volume dialog</label><input type="range" id="c-vovol" min="0" max="100" step="5"><span class="cfg-val" id="c-vovolv">100 %</span></div>
       <h4>Kendali</h4>
-      <div class="cfg-row"><label>Sensitivitas mouse</label><input type="range" id="c-sens" min="40" max="220" step="10"><span class="cfg-val" id="c-sensv">100 %</span></div>
-      <div class="cfg-row"><label>Kecepatan gerak</label><input type="range" id="c-spd" min="70" max="140" step="10"><span class="cfg-val" id="c-spdv">100 %</span></div>
+      <div class="cfg-row rng"><label>Sensitivitas mouse</label><input type="range" id="c-sens" min="40" max="220" step="10"><span class="cfg-val" id="c-sensv">100 %</span></div>
+      <div class="cfg-row rng"><label>Kecepatan gerak</label><input type="range" id="c-spd" min="70" max="140" step="10"><span class="cfg-val" id="c-spdv">100 %</span></div>
       <h4>Grafis</h4>
       <div class="cfg-row"><label>Bayangan</label><button class="btn" id="c-shadow">Aktif</button></div>
       <div class="cfg-row"><label>Kualitas grafis</label><span class="cfg-val" id="c-resd"></span><button class="btn" id="c-res">Tinggi</button></div>
       <div class="cfg-row"><label>Layar penuh</label><button class="btn" id="c-fs">Masuk layar penuh</button></div>
       <h4>Peserta dan data</h4>
       <div class="cfg-row"><label>Identitas peserta</label><span class="cfg-val" id="c-user"></span><button class="btn" id="c-edit">Ubah</button></div>
-      <div class="cfg-row"><label>Progres peserta aktif</label><span class="cfg-val">papan rekor tetap tersimpan</span><button class="btn" id="c-reset">Hapus progres misi</button></div>
+      <div class="cfg-row"><label>Progres peserta aktif</label><span class="cfg-val">klasemen tetap tersimpan</span><button class="btn" id="c-reset">Hapus progres misi</button></div>
     </div>
     <p class="small">Pengaturan disimpan di browser ini saja. Nilai bawaan: sensitivitas dan kecepatan 100 persen, bayangan aktif, kualitas grafis Tinggi untuk komputer dan Sedang untuk ponsel. Bila permainan tersendat, kualitas otomatis diturunkan satu tingkat.</p>
     <div class="row"><button class="btn primary" id="c-back">Kembali</button></div>
@@ -793,12 +937,20 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
 </div>
 
 <div id="records" class="screen hidden">
-  <div class="card wrap" style="max-width:1080px">
-    <h2>Papan rekor</h2>
-    <p class="small" style="margin-top:4px">Skor terbaik setiap peserta yang pernah bermain di perangkat ini. Peringkat umum diurutkan dari jumlah misi selesai, total skor, lalu total waktu.</p>
-    <div class="filters rec-tabs" id="rec-tabs"></div>
+  <div class="card wrap rec-card">
+    <div class="rec-print" id="rec-print-h"></div>
+    <div class="rec-head">
+      <div><h2>Klasemen</h2><p class="small" id="rec-sub"></p></div>
+      <div class="rec-tools">
+        <label class="rec-co">Perusahaan <select id="rec-co" aria-label="Saring klasemen per perusahaan"></select></label>
+        <button class="btn sm" id="rc-csv" title="Unduh tampilan ini sebagai CSV (pemisah titik koma, dapat dibuka di Excel)">Unduh CSV</button>
+        <button class="btn sm" id="rc-print" title="Cetak atau simpan sebagai PDF">Cetak</button>
+      </div>
+    </div>
+    <div class="filters rec-tabs" id="rec-tabs" role="tablist" aria-label="Pilihan klasemen"></div>
     <div id="rec-body"></div>
-    <div class="row"><button class="btn primary" id="rc-back">Kembali</button><button class="btn" id="rc-reset">Hapus papan rekor</button></div>
+    <div class="rec-sign"><div>Instruktur<span></span></div><div>Tanda tangan<span></span></div><div>Tanggal<span></span></div></div>
+    <div class="row"><button class="btn primary" id="rc-back">Kembali</button><button class="btn danger" id="rc-reset">Hapus klasemen</button></div>
   </div>
 </div>
 
@@ -881,6 +1033,8 @@ restart:'<svg viewBox="0 0 48 48"><path d="M37.5 24A13.5 13.5 0 1 1 33 13.9" fil
 flag:'<svg viewBox="0 0 48 48"><rect x="9" y="5" width="3.6" height="39" rx="1.8" fill="url(#igS)"/><path d="M12.6 7c6-2.5 10 2.5 16 0s8 1 8 1v17s-3-2.5-8 0-10-2.5-16 0z" fill="url(#igR)"/><path d="M12.6 7c6-2.5 10 2.5 16 0" fill="none" stroke="#fff" stroke-width="1.4" opacity=".35"/><ellipse cx="10.8" cy="43.5" rx="6" ry="1.6" fill="#000" opacity=".25"/></svg>',
 doc:'<svg viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="37" rx="3.5" fill="url(#igGd)"/><rect x="12" y="10.5" width="24" height="31" rx="2" fill="url(#igW)"/><rect x="17" y="4.5" width="14" height="7" rx="2.5" fill="url(#igS)"/><path d="M16 19h16M16 24h16M16 29h11M16 34h13" stroke="#8796a6" stroke-width="2.2" stroke-linecap="round"/><path d="M28.5 33.5l2.5 2.5 5-6" fill="none" stroke="#2f9d58" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 grid:'<svg viewBox="0 0 48 48"><rect x="6" y="6" width="16" height="16" rx="4" fill="url(#igG)"/><rect x="26" y="6" width="16" height="16" rx="4" fill="url(#igS)"/><rect x="6" y="26" width="16" height="16" rx="4" fill="url(#igS)"/><rect x="26" y="26" width="16" height="16" rx="4" fill="url(#igG)"/><ellipse cx="11" cy="9.5" rx="4" ry="1.4" fill="#fff" opacity=".7"/><ellipse cx="31" cy="29.5" rx="4" ry="1.4" fill="#fff" opacity=".7"/></svg>',
+trophy:'<svg viewBox="0 0 48 48"><path d="M14.5 11H9a1.6 1.6 0 0 0-1.6 1.7c.4 5.6 3.7 9.3 8.7 10" fill="none" stroke="url(#igGd)" stroke-width="3.2" stroke-linecap="round"/><path d="M33.5 11H39a1.6 1.6 0 0 1 1.6 1.7c-.4 5.6-3.7 9.3-8.7 10" fill="none" stroke="url(#igGd)" stroke-width="3.2" stroke-linecap="round"/><path d="M13.5 7.5h21v10.5a10.5 10.5 0 0 1-21 0z" fill="url(#igG)"/><rect x="21.3" y="27.5" width="5.4" height="6" fill="url(#igGd)"/><path d="M17.5 33h13l2.2 5H15.3z" fill="url(#igG)"/><rect x="11.5" y="38" width="25" height="6" rx="2.2" fill="url(#igB)"/><path d="M24 11.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#fff7d1"/>'+HI+'</svg>',
+gear:'<svg viewBox="0 0 48 48"><g fill="url(#igS)">'+[0,45,90,135].map(a=>'<rect x="20.4" y="4" width="7.2" height="40" rx="2.4" transform="rotate('+a+' 24 24)"/>').join('')+'<circle cx="24" cy="24" r="14.5"/></g><circle cx="24" cy="24" r="14.5" fill="none" stroke="#5f6b77" stroke-width="1.2" opacity=".6"/><circle cx="24" cy="24" r="6.6" fill="url(#igGs)" stroke="#8a5800" stroke-width="1.4"/>'+HI+'</svg>',
 next:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="url(#igGs)"/><path d="M16 15l9 9-9 9M25 15l9 9-9 9" fill="none" stroke="#3b2600" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+HI+'</svg>'};
 function ibTile(id,ico,label,cls){return '<button class="ib'+(cls?' '+cls:'')+'" id="'+id+'" title="'+label+'"><span class="ib-ico">'+ICO[ico]+'</span><span class="ib-l">'+label+'</span></button>';}
 function ibMain(id,ico,label,sub){return '<button class="ib-main" id="'+id+'"><span class="ib-ico">'+ICO[ico]+'</span><span class="ib-t">'+label+(sub?'<small>'+sub+'</small>':'')+'</span></button>';}
@@ -2481,23 +2635,23 @@ garmen:'<svg viewBox="0 0 140 120"><g filter="url(#f-sh)"><rect x="18" y="86" wi
 let USER=store.get('loto_user',null);let dashFilter='all';
 function initials(n){return String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';}
 let wMode='new',wAfter=null;
-function showWelcome(mode,after){wMode=(mode==='edit'&&USER)?'edit':'new';wAfter=typeof after==='function'?after:null;const isNew=wMode==='new';$('#w-name').value=isNew?'':USER.name;$('#w-co').value=USER?USER.co:'';$('#w-err').textContent='';$('#w-lead').textContent=isNew?(USER?'Permainan baru. Isi identitas peserta. Progres misi dimulai dari Misi 01, sedangkan skor peserta sebelumnya tetap tersimpan di papan rekor.':'Selamat datang. Isi identitas peserta terlebih dahulu; nama dan perusahaan akan tercantum pada hasil evaluasi dan papan rekor.'):'Ubah identitas peserta aktif. Progres misi tidak berubah.';$('#w-go').textContent=isNew?'Mulai Misi 01':'Simpan perubahan';showScreen('#welcome');setTimeout(()=>{try{$('#w-name').focus();}catch(e){}},50);}
+function showWelcome(mode,after){wMode=(mode==='edit'&&USER)?'edit':'new';wAfter=typeof after==='function'?after:null;const isNew=wMode==='new';$('#w-name').value=isNew?'':USER.name;$('#w-co').value=USER?USER.co:'';$('#w-err').textContent='';$('#w-lead').textContent=isNew?(USER?'Permainan baru. Isi identitas peserta. Progres misi dimulai dari Misi 01, sedangkan skor peserta sebelumnya tetap tersimpan di klasemen.':'Selamat datang. Isi identitas peserta terlebih dahulu; nama dan perusahaan akan tercantum pada hasil evaluasi dan klasemen.'):'Ubah identitas peserta aktif. Progres misi tidak berubah.';$('#w-go').textContent=isNew?'Mulai Misi 01':'Simpan perubahan';showScreen('#welcome');setTimeout(()=>{try{$('#w-name').focus();}catch(e){}},50);}
 function submitWelcome(){const name=$('#w-name').value.trim(),co=$('#w-co').value.trim();if(name.length<2){$('#w-err').textContent='Nama belum diisi.';return;}if(co.length<2){$('#w-err').textContent='Perusahaan atau instansi belum diisi.';return;}SFX.click();if(wMode==='edit'){USER.name=name;USER.co=co;store.set('loto_user',USER);if(wAfter)wAfter();else renderMenu();return;}USER={name,co,since:Date.now()};store.set('loto_user',USER);store.del(BEST_KEY);store.del(PROG_KEY);game.suspended=false;startMission(0);}
 $('#w-go').addEventListener('click',submitWelcome);['#w-name','#w-co'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')submitWelcome();}));
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('.chip-f');if(!b)return;dashFilter=b.dataset.f;renderMenu();});
 
-function renderMenu(){if(!USER){showWelcome('new');return;}const best=store.get(BEST_KEY,{});const done=MISSIONS.filter(m=>best[m.id]).length;const scores=MISSIONS.map(m=>best[m.id]&&best[m.id].score).filter(x=>x!=null);const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
-  $('#user-card').innerHTML='<div class="av">'+esc(initials(USER.name))+'</div><div><div class="nm">'+esc(USER.name)+'</div><div class="co">'+esc(USER.co)+' <button class="lnk" id="b-user">ubah</button></div></div><div class="stats"><div><b>'+done+'/'+MISSIONS.length+'</b><span>misi selesai</span></div><div><b>'+(scores.length?avg:'-')+'</b><span>skor rata-rata</span></div></div>';
+function renderMenu(){if(!USER){showWelcome('new');return;}const ork=myOverallRank();const best=store.get(BEST_KEY,{});const done=MISSIONS.filter(m=>best[m.id]).length;const scores=MISSIONS.map(m=>best[m.id]&&best[m.id].score).filter(x=>x!=null);const avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+  $('#user-card').innerHTML='<div class="av">'+esc(initials(USER.name))+'</div><div><div class="nm">'+esc(USER.name)+'</div><div class="co">'+esc(USER.co)+' <button class="lnk" id="b-user">ubah</button></div></div><div class="stats"><div><b>'+done+'/'+MISSIONS.length+'</b><span>misi selesai</span></div><div><b>'+(scores.length?avg:'-')+'</b><span>skor rata-rata</span></div><div><b>'+(ork?ork.r+'/'+ork.n:'-')+'</b><span>peringkat umum</span></div></div>';
   $('#b-user').addEventListener('click',()=>showWelcome('edit',renderMenu));
   $('#filters').querySelectorAll('.chip-f').forEach(b=>b.classList.toggle('on',b.dataset.f===dashFilter));
   $('#mcards').innerHTML=MISSIONS.map((m,i)=>{const sec=SECTOR[m.id]||'migas';if(dashFilter==='migas'&&sec!=='migas')return '';if(dashFilter==='manufaktur'&&sec==='migas')return '';const b=best[m.id];
-    return '<div class="mcard s-'+sec+'"><div class="mc-top"><div class="mc-icon">'+(ICONS[m.id]||'')+'</div><div class="mc-code"><span>'+esc(m.code)+'</span><em>'+esc(SECTOR_NAME[sec])+'</em><span class="lvl">'+esc(m.diff)+'</span></div></div><h3>'+esc(m.title)+'</h3><p>'+esc(m.desc)+'</p><div class="mc-meta"><span>'+m.steps.length+' langkah</span><span>'+esc(m.tag.split(',')[0])+'</span></div>'+(b?'<div class="mc-best">Rekor: skor '+b.score+' ('+b.grade+'), waktu '+fmtTime(b.time)+(b.attempts?', '+b.attempts+' percobaan':'')+'</div>':'<div class="mc-best none">Belum pernah diselesaikan</div>')+'<button class="btn mc-go" data-m="'+i+'">Mulai misi</button></div>';}).join('');
-  $('#mcards').querySelectorAll('button[data-m]').forEach(b=>b.addEventListener('click',()=>startMission(+b.dataset.m)));showScreen('#menu');}
+    return '<div class="mcard s-'+sec+'"><div class="mc-top"><div class="mc-icon">'+(ICONS[m.id]||'')+'</div><div class="mc-code"><span>'+esc(m.code)+'</span><em>'+esc(SECTOR_NAME[sec])+'</em><span class="lvl">'+esc(m.diff)+'</span></div></div><h3>'+nobr(m.title)+'</h3><p>'+esc(m.desc)+'</p><div class="mc-meta"><span>'+m.steps.length+' langkah</span><span>'+esc(m.tag.split(',')[0])+'</span></div>'+(b?'<div class="mc-best">Rekor: skor '+b.score+' ('+b.grade+'), waktu '+fmtTime(b.time)+(b.attempts?', '+b.attempts+' percobaan':'')+'</div>':'<div class="mc-best none">Belum pernah diselesaikan</div>')+mcRankLine(m.id)+'<button class="btn mc-go" data-m="'+i+'">Mulai misi</button></div>';}).join('');
+  $('#mcards').querySelectorAll('button[data-m]').forEach(b=>b.addEventListener('click',()=>startMission(+b.dataset.m)));$('#mcards').querySelectorAll('[data-rk]').forEach(b=>b.addEventListener('click',()=>{SFX.click();openRecords(b.dataset.rk,'#menu');}));showScreen('#menu');}
 function startMission(i,keep){if(!NPC_READY){NPC_PENDING.push(()=>startMission(i,keep));return;}game.suspended=false;game.idx=i;mission=MISSIONS[i];if(!keep)session={attempts:1,errors:[],penalty:0,log:[],cps:[],picked:{},dil:{}};PENDING_DIL=null;PICK=null;{const lp=$('#lotopick');if(lp)lp.classList.add('hidden');}resetWorld();buildPad(mission.hole);mission.build();resolveLabels();addContactAO();PERF={t:0,n:0,acc:0,done:false};for(const k in BG)BG[k].visible=(k===(mission.setting||'migas'));initState();voPreload();closeMenu();closeDialog(true);toggleChecklist(false);keyHelp(false);$('#toasts').innerHTML='';$('#hud').classList.add('hidden');$('#event').classList.add('hidden');game.running=false;game.paused=false;
   P.x=mission.spawn.x;P.z=mission.spawn.z;P.yaw=mission.spawn.yaw;P.pitch=0;updateCamera();setHover(null);
   if(keep)return;
   const sec=SECTOR[mission.id]||'migas';
-  $('#brief').innerHTML='<div class="wrap"><div class="card brief-card s-'+sec+'"><div class="brief-head"><div class="mc-icon">'+(ICONS[mission.id]||'')+'</div><div><div class="brief-code">'+esc(mission.code)+'<span class="brief-sector">'+esc(SECTOR_NAME[sec])+', '+esc(mission.diff)+', '+mission.steps.length+' langkah</span></div><h2>'+esc(mission.title)+'</h2></div></div><div class="two"><div><p>'+esc(mission.desc)+'</p><h4>Tujuan</h4><p>Amankan sistem mengikuti urutan pengendalian energi, verifikasi energi nol dengan instrumen, serah terima ke tim, lalu kembalikan energi dengan aman. Setiap kesalahan prosedur dikenai penalti, dan percobaan berikutnya dilanjutkan dari checkpoint terakhir. Daftar prosedur tersedia lewat tombol Tab, dokumen lewat tombol F, dan petunjuk tiap instalasi muncul saat dibidik. Petunjuk kontrol dapat dibuka kapan saja dengan tombol H.</p>'+(USER?'<div class="peserta">Peserta: <b>'+esc(USER.name)+'</b>, '+esc(USER.co)+'</div>':'')+'<div class="act-bar">'+ibMain('b-start','play','Mulai misi','Masuk ke lokasi kerja')+'<div class="ib-row">'+ibTile('b-vr','vr','Mulai di VR')+ibTile('b-docs','doc','Dokumen')+ibTile('b-back','grid','Daftar misi')+'</div></div></div><div class="side"><h4>Sumber energi yang harus dikendalikan</h4><ul>'+mission.energy.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Personel yang terlibat</h4><ul>'+Object.values(defs).filter(d=>d.type==='npc').map(d=>'<li>'+esc(d.label)+(d.sub?', '+esc(d.sub):'')+'</li>').join('')+'</ul><h4>Dokumen yang dipersyaratkan</h4><ul><li>Izin kerja: '+esc(mission.docs.permit.jenis)+'</li><li>Job safety analysis (JSA)</li><li>P&amp;ID area kerja</li>'+mission.docs.others.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Rujukan misi</h4><ul>'+mission.refs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div></div></div>';
+  $('#brief').innerHTML='<div class="wrap"><div class="card brief-card s-'+sec+'"><div class="brief-head"><div class="mc-icon">'+(ICONS[mission.id]||'')+'</div><div><div class="brief-code">'+esc(mission.code)+'<span class="brief-sector">'+esc(SECTOR_NAME[sec])+', '+esc(mission.diff)+', '+mission.steps.length+' langkah</span></div><h2>'+nobr(mission.title)+'</h2></div></div><div class="two"><div><p>'+esc(mission.desc)+'</p><h4>Tujuan</h4><p>Amankan sistem mengikuti urutan pengendalian energi, verifikasi energi nol dengan instrumen, serah terima ke tim, lalu kembalikan energi dengan aman. Setiap kesalahan prosedur dikenai penalti, dan percobaan berikutnya dilanjutkan dari checkpoint terakhir. Daftar prosedur tersedia lewat tombol Tab, dokumen lewat tombol F, dan petunjuk tiap instalasi muncul saat dibidik. Petunjuk kontrol dapat dibuka kapan saja dengan tombol H.</p>'+(USER?'<div class="peserta">Peserta: <b>'+esc(USER.name)+'</b>, '+esc(USER.co)+'</div>':'')+'<div class="act-bar">'+ibMain('b-start','play','Mulai misi','Masuk ke lokasi kerja')+'<div class="ib-row">'+ibTile('b-vr','vr','Mulai di VR')+ibTile('b-docs','doc','Dokumen')+ibTile('b-back','grid','Daftar misi')+'</div></div></div><div class="side"><h4>Sumber energi yang harus dikendalikan</h4><ul>'+mission.energy.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Personel yang terlibat</h4><ul>'+Object.values(defs).filter(d=>d.type==='npc').map(d=>'<li>'+esc(d.label)+(d.sub?', '+esc(d.sub):'')+'</li>').join('')+'</ul><h4>Dokumen yang dipersyaratkan</h4><ul><li>Izin kerja: '+esc(mission.docs.permit.jenis)+'</li><li>Job safety analysis (JSA)</li><li>P&amp;ID area kerja</li>'+mission.docs.others.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h4>Rujukan misi</h4><ul>'+mission.refs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div></div></div>';
   showScreen('#brief');setTimeout(()=>{try{if(mission&&!game.running)renderer.compile(scene,camera);}catch(e){}},80);$('#b-docs').addEventListener('click',()=>openDocs('permit'));$('#b-start').addEventListener('click',()=>beginPlay(false));$('#b-vr').addEventListener('click',()=>{beginPlay(true);enterVR();});$('#b-back').addEventListener('click',renderMenu);}
 function beginPlay(silent){audioStart();if(!silent)setTimeout(()=>sndPlay('open',{vol:.7}),300);showScreen(null);$('#hud').classList.remove('hidden');game.running=true;game.paused=false;updateHUD();if(!silent){toast('Misi dimulai. Baca papan izin kerja di depan Anda.','info');toast('Bidik instalasi mana pun untuk membaca petunjuknya. Tombol F membuka izin kerja, JSA, dan P&ID.','info');toast('Tekan H kapan saja untuk membuka petunjuk kontrol.','info');}lockPointer();canvas.focus();}
 function setMuteBtn(){const b=$('#p-mute');if(!b)return;b.querySelector('.ib-ico').innerHTML=ICO[AUD.mute?'mute':'sound'];b.querySelector('.ib-l').textContent=AUD.mute?'Suara mati':'Suara aktif';b.title=b.querySelector('.ib-l').textContent;}
@@ -2508,19 +2662,19 @@ function pauseGame(){if(!game.running||game.paused)return;game.paused=true;showS
 function resumeGame(){showScreen(null);if(dlg||PICK)return;game.paused=false;lockPointer();canvas.focus();}
 function backToMenu(){game.suspended=false;if(VR.active)exitVR();sndLoop('bgm',false,0,.4);sndLoop('walk',false);sndLoop('run',false);game.running=false;game.paused=false;closeDialog(true);if(document.exitPointerLock)document.exitPointerLock();$('#hud').classList.add('hidden');$('#event').classList.add('hidden');renderMenu();}
 function showDebrief(){if(VR.active)exitVR();sndLoop('bgm',false,0,.6);if(!sndPlay('ending',{vol:.9}))SFX.fanfare();game.running=false;game.paused=false;if(document.exitPointerLock)document.exitPointerLock();$('#hud').classList.add('hidden');closeMenu();closeDialog(true);
-  const sc=score(),grade=gradeOf(sc);const best=store.get(BEST_KEY,{});const b=best[mission.id];if(!b||sc>b.score||(sc===b.score&&st.time<b.time)){best[mission.id]={score:sc,grade,time:Math.floor(st.time),attempts:session.attempts};store.set(BEST_KEY,best);}store.set(PROG_KEY,{last:game.idx});boardAdd({n:USER?USER.name:'Tanpa nama',c:USER?USER.co:'-',m:mission.id,s:sc,g:grade,t:Math.floor(st.time),a:session.attempts,d:Date.now()});
+  const sc=score(),grade=gradeOf(sc);const best=store.get(BEST_KEY,{});const b=best[mission.id];if(!b||sc>b.score||(sc===b.score&&st.time<b.time)){best[mission.id]={score:sc,grade,time:Math.floor(st.time),attempts:session.attempts};store.set(BEST_KEY,best);}store.set(PROG_KEY,{last:game.idx});const prevB=USER?store.get(BOARD_KEY,[]).find(x=>x.n===USER.name&&x.c===USER.co&&x.m===mission.id):null;const recPB=!prevB||sc>prevB.s||(sc===prevB.s&&Math.floor(st.time)<prevB.t);boardAdd({n:USER?USER.name:'Tanpa nama',c:USER?USER.co:'-',m:mission.id,s:sc,g:grade,t:Math.floor(st.time),a:session.attempts,d:Date.now()});const rk=myMissionRank(mission.id);const rkH=(rk&&rk.r)?'<div class="rank-strip"><span class="ri">'+ICO.trophy+'</span><div class="rt">Peringkat <b>'+rk.r+' dari '+rk.n+' peserta</b> di klasemen '+esc(mission.code)+(recPB?'<span class="pb">Rekor pribadi baru</span>':'')+'<br><small>'+(recPB?'Hasil ini menjadi rekor terbaik Anda di misi ini.':'Klasemen memakai rekor terbaik Anda di misi ini: skor '+prevB.s+', waktu '+fmtTime(prevB.t)+'.')+'</small></div><button class="btn sm" id="d-rank2">Lihat klasemen misi</button></div>':'';
   const errs=session.errors.length?session.errors.map(e=>'<tr><td>'+e.attempt+'</td><td>'+fmtTime(e.t)+'</td><td>'+SEVN[e.sev]+' (-'+e.pen+')</td><td>'+esc(e.title)+'<div style="font-size:12px;color:var(--muted)">Pada langkah '+(e.step+1)+'. '+esc(e.ref)+'</div></td></tr>').join(''):'<tr><td colspan="4" class="okt">Tidak ada kesalahan. Misi diselesaikan pada percobaan pertama.</td></tr>';
   const phases=[['Isolasi, LOTO, dan verifikasi',mission.steps.filter(s=>s.phase==='A').length],['Pengembalian energi',mission.steps.filter(s=>s.phase==='B').length]];
   const next=game.idx+1<MISSIONS.length;
-  $('#debrief').innerHTML='<div class="wrap"><div class="card brief-card s-'+(SECTOR[mission.id]||'migas')+'"><div class="brief-head"><div class="mc-icon">'+(ICONS[mission.id]||'')+'</div><div><div class="brief-code">'+esc(mission.code)+'<span class="brief-sector">'+esc(mission.title)+'</span></div><h2>Misi selesai</h2></div></div>'+(USER?'<div class="peserta">Peserta: <b>'+esc(USER.name)+'</b>, '+esc(USER.co)+'</div>':'')+
+  $('#debrief').innerHTML='<div class="wrap"><div class="card brief-card s-'+(SECTOR[mission.id]||'migas')+'"><div class="brief-head"><div class="mc-icon">'+(ICONS[mission.id]||'')+'</div><div><div class="brief-code">'+esc(mission.code)+'<span class="brief-sector">'+nobr(mission.title)+'</span></div><h2>Misi selesai</h2></div></div>'+(USER?'<div class="peserta">Peserta: <b>'+esc(USER.name)+'</b>, '+esc(USER.co)+'</div>':'')+
   '<div class="sum"><div><div class="big">'+sc+'</div><div class="l">skor akhir</div></div><div><span class="grade g-'+grade+'">'+grade+'</span><div class="l">'+gradeName(grade)+'</div></div><div><div class="big" style="font-size:40px">'+fmtTime(st.time)+'</div><div class="l">waktu percobaan terakhir</div></div><div><div class="big" style="font-size:40px">'+session.attempts+'</div><div class="l">percobaan</div></div><div><div class="big" style="font-size:40px">'+session.errors.length+'</div><div class="l">kesalahan</div></div></div>'+
-  '<div class="two"><div><h4>Catatan kesalahan seluruh percobaan</h4><table class="dl"><tr><th>Percobaan</th><th>Waktu</th><th>Jenis</th><th>Kejadian</th></tr>'+errs+'</table></div><div><h4>Ringkasan prosedur</h4><table class="dl"><tr><th>Fase</th><th>Langkah</th></tr>'+phases.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+' langkah selesai</td></tr>').join('')+'</table><h4>Pelajaran misi ini</h4><ul>'+mission.lessons.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div></div>'+
-  '<div class="act-bar">'+(next?ibMain('d-next','next','Misi berikutnya',MISSIONS[game.idx+1].code+': '+MISSIONS[game.idx+1].title):ibMain('d-retry','restart','Ulangi misi','Coba lagi untuk skor lebih baik'))+'<div class="ib-row">'+(next?ibTile('d-retry','restart','Ulangi misi'):'')+ibTile('d-menu','grid','Daftar misi')+ibTile('d-title','home','Beranda')+'</div></div></div></div>';
-  showScreen('#debrief');$('#d-retry').addEventListener('click',()=>startMission(game.idx));if(next)$('#d-next').addEventListener('click',()=>showAds(game.idx+1));$('#d-menu').addEventListener('click',backToMenu);$('#d-title').addEventListener('click',()=>{backToMenu();showTitle();});}
+  rkH+'<div class="two"><div><h4>Catatan kesalahan seluruh percobaan</h4><table class="dl"><tr><th>Percobaan</th><th>Waktu</th><th>Jenis</th><th>Kejadian</th></tr>'+errs+'</table></div><div><h4>Ringkasan prosedur</h4><table class="dl"><tr><th>Fase</th><th>Langkah</th></tr>'+phases.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+' langkah selesai</td></tr>').join('')+'</table><h4>Pelajaran misi ini</h4><ul>'+mission.lessons.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul></div></div>'+
+  '<div class="act-bar">'+(next?ibMain('d-next','next','Misi berikutnya',MISSIONS[game.idx+1].code+': '+MISSIONS[game.idx+1].title):ibMain('d-retry','restart','Ulangi misi','Coba lagi untuk skor lebih baik'))+'<div class="ib-row">'+(next?ibTile('d-retry','restart','Ulangi misi'):'')+ibTile('d-rank','trophy','Klasemen')+ibTile('d-menu','grid','Daftar misi')+ibTile('d-title','home','Beranda')+'</div></div></div></div>';
+  showScreen('#debrief');$('#d-retry').addEventListener('click',()=>startMission(game.idx));if(next)$('#d-next').addEventListener('click',()=>showAds(game.idx+1));$('#d-menu').addEventListener('click',backToMenu);['#d-rank','#d-rank2'].forEach(s=>{const e=$(s);if(e)e.addEventListener('click',()=>{SFX.click();openRecords(mission.id,'#debrief');});});$('#d-title').addEventListener('click',()=>{backToMenu();showTitle();});}
 
 $('#b-help').addEventListener('click',()=>openFrom('#help','#menu'));$('#h-back').addEventListener('click',()=>goBack('#help'));
 $('#b-refs').addEventListener('click',()=>openFrom('#refs','#menu'));$('#r-back').addEventListener('click',()=>goBack('#refs'));
-$('#b-reset').addEventListener('click',()=>{store.del(BEST_KEY);renderMenu();});
+$('#b-rank').addEventListener('click',()=>{SFX.click();openRecords('all','#menu');});$('#b-cfg').addEventListener('click',()=>{SFX.click();renderConfig();openFrom('#config','#menu');});
 $('#p-resume').addEventListener('click',resumeGame);$('#p-mute').addEventListener('click',()=>{setMute(!AUD.mute);setMuteBtn();});$('#p-vr').addEventListener('click',()=>{showScreen(null);game.paused=false;enterVR();});$('#p-restart').addEventListener('click',()=>startMission(game.idx));$('#p-menu').addEventListener('click',backToMenu);
 
 // ===================== player & controls =====================
@@ -2710,7 +2864,7 @@ canvas.addEventListener('touchcancel',()=>{VR.hold=false;});
 // ===================== v2.8: menu awal, lanjutkan, papan rekor, kredit, layar penuh =====================
 const BACK={};const BOARD_KEY='loto_board',PROG_KEY='loto_prog';
 function openFrom(id,from){BACK[id]=from;showScreen(id);}
-function goBack(id){showScreen(BACK[id]||'#title');}
+function goBack(id){const t=BACK[id]||'#title';if(t==='#menu'){renderMenu();return;}showScreen(t);}
 function fsToggle(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}}
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);const b=$('#c-fs');if(b)b.textContent=document.fullscreenElement?'Keluar layar penuh':'Masuk layar penuh';});
 $('#fsbtn').addEventListener('click',()=>{SFX.click();fsToggle();});
@@ -2729,7 +2883,7 @@ function resumeSuspended(){game.suspended=false;$('#hud').classList.remove('hidd
 $('#t-new').addEventListener('click',newGame);$('#t-cont').addEventListener('click',continueGame);
 $('#t-help').addEventListener('click',()=>{SFX.click();openFrom('#help','#title');});
 $('#t-config').addEventListener('click',()=>{SFX.click();renderConfig();openFrom('#config','#title');});
-$('#t-records').addEventListener('click',()=>{SFX.click();renderRecords();openFrom('#records','#title');});
+$('#t-records').addEventListener('click',()=>{SFX.click();openRecords('all','#title');});
 $('#t-credits').addEventListener('click',()=>{SFX.click();openFrom('#credits','#title');});
 $('#c-back').addEventListener('click',()=>goBack('#config'));$('#rc-back').addEventListener('click',()=>goBack('#records'));$('#cr-back').addEventListener('click',()=>goBack('#credits'));
 $('#cr-refs').addEventListener('click',()=>openFrom('#refs','#credits'));$('#h-refs').addEventListener('click',()=>openFrom('#refs','#help'));
@@ -2747,25 +2901,94 @@ $('#c-shadow').addEventListener('click',()=>{CFG.shadows=!CFG.shadows;saveCfg();
 $('#c-res').addEventListener('click',()=>{CFG.q={tinggi:'sedang',sedang:'ringan',ringan:'tinggi'}[CFG.q]||'sedang';CFG.hires=CFG.q==='tinggi';saveCfg();applyGfx();renderConfig();});
 $('#c-fs').addEventListener('click',fsToggle);
 $('#c-edit').addEventListener('click',()=>showWelcome('edit',()=>{renderConfig();showScreen('#config');}));
-$('#c-reset').addEventListener('click',()=>{if(confirm('Hapus progres misi peserta aktif? Papan rekor tidak ikut terhapus.')){store.del(BEST_KEY);store.del(PROG_KEY);$('#c-reset').textContent='Progres dihapus';setTimeout(()=>{$('#c-reset').textContent='Hapus progres misi';},1800);}});
-// papan rekor
+$('#c-reset').addEventListener('click',()=>{if(confirm('Hapus progres misi peserta aktif? Klasemen tidak ikut terhapus.')){store.del(BEST_KEY);store.del(PROG_KEY);$('#c-reset').textContent='Progres dihapus';setTimeout(()=>{$('#c-reset').textContent='Hapus progres misi';},1800);}});
+// klasemen (v3.8): klasemen umum berbentuk matriks, klasemen tiap misi, rekap perusahaan, saringan, CSV, cetak
 function boardAdd(e){const b=store.get(BOARD_KEY,[]);const k=b.findIndex(x=>x.n===e.n&&x.c===e.c&&x.m===e.m);if(k>=0){const o=b[k];if(e.s>o.s||(e.s===o.s&&e.t<o.t))b[k]=e;}else b.push(e);if(b.length>800)b.splice(0,b.length-800);store.set(BOARD_KEY,b);}
 (function seedBoard(){const b=store.get(BOARD_KEY,null);if(b&&b.length)return;const best=store.get(BEST_KEY,{});if(!USER)return;const L=[];for(const m of MISSIONS){const x=best[m.id];if(x)L.push({n:USER.name,c:USER.co,m:m.id,s:x.score,g:x.grade,t:x.time,a:x.attempts||1,d:Date.now()});}if(L.length)store.set(BOARD_KEY,L);})();
-let recView='all';
+let recView='all',recCo='';
+const GRADE_TXT={A:'Kompeten',B:'Baik, perlu penajaman',C:'Cukup, ulangi latihan',D:'Belum kompeten'};
 function fmtDate(d){try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});}catch(e){return '-';}}
-function rankCell(i){return '<td><span class="rnk'+(i<3?' r'+(i+1):'')+'">'+(i+1)+'</span></td>';}
-function isMe(n,c){return USER&&USER.name===n&&USER.co===c;}
-function renderRecords(){const B=store.get(BOARD_KEY,[]);
-  $('#rec-tabs').innerHTML='<button class="chip-f'+(recView==='all'?' on':'')+'" data-v="all">Peringkat umum</button>'+MISSIONS.map(m=>'<button class="chip-f'+(recView===m.id?' on':'')+'" data-v="'+m.id+'" title="'+esc(m.title)+'">'+esc(m.code.replace('Misi ','M'))+'</button>').join('');
-  let html='';
-  if(!B.length)html='<p class="rec-empty">Papan rekor masih kosong. Selesaikan satu misi untuk mencatat skor pertama.</p>';
-  else if(recView==='all'){const P={};B.forEach(x=>{const k=x.n+'\u0001'+x.c;(P[k]=P[k]||{n:x.n,c:x.c,cnt:0,tot:0,t:0}).cnt++;P[k].tot+=x.s;P[k].t+=x.t;});const L=Object.values(P).sort((a,b)=>b.cnt-a.cnt||b.tot-a.tot||a.t-b.t).slice(0,25);
-    html='<table class="dl rec"><tr><th>#</th><th>Peserta</th><th>Perusahaan</th><th>Misi selesai</th><th>Total skor</th><th>Rata-rata</th><th>Total waktu</th></tr>'+L.map((p,i)=>'<tr'+(isMe(p.n,p.c)?' class="me"':'')+'>'+rankCell(i)+'<td><b>'+esc(p.n)+'</b></td><td>'+esc(p.c)+'</td><td>'+p.cnt+' / '+MISSIONS.length+'</td><td>'+p.tot+'</td><td>'+Math.round(p.tot/p.cnt)+'</td><td>'+fmtTime(p.t)+'</td></tr>').join('')+'</table>';}
-  else{const m=MISSIONS.find(x=>x.id===recView);const L=B.filter(x=>x.m===recView).sort((a,b)=>b.s-a.s||a.t-b.t||a.a-b.a).slice(0,20);
-    html='<h4 style="margin-top:6px">'+esc(m.code)+': '+esc(m.title)+'</h4>'+(L.length?'<table class="dl rec"><tr><th>#</th><th>Peserta</th><th>Perusahaan</th><th>Skor</th><th>Nilai</th><th>Waktu</th><th>Percobaan</th><th>Tanggal</th></tr>'+L.map((x,i)=>'<tr'+(isMe(x.n,x.c)?' class="me"':'')+'>'+rankCell(i)+'<td><b>'+esc(x.n)+'</b></td><td>'+esc(x.c)+'</td><td><b>'+x.s+'</b></td><td><span class="grade g-'+x.g+'">'+x.g+'</span></td><td>'+fmtTime(x.t)+'</td><td>'+(x.a||1)+'</td><td>'+fmtDate(x.d)+'</td></tr>').join('')+'</table>':'<p class="rec-empty">Belum ada peserta yang menyelesaikan misi ini.</p>');}
-  $('#rec-body').innerHTML=html;}
-$('#rec-tabs').addEventListener('click',e=>{const b=e.target.closest('.chip-f');if(!b)return;recView=b.dataset.v;renderRecords();});
-$('#rc-reset').addEventListener('click',()=>{if(confirm('Hapus seluruh papan rekor di perangkat ini?')){store.del(BOARD_KEY);renderRecords();}});
+function isoDate(d){try{const t=new Date(d);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}catch(e){return '';}}
+function fmtHMS(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0');}
+function rankCell(r){return '<td class="c"><span class="rnk'+(r<=3?' r'+r:'')+'">'+r+'</span></td>';}
+function isMe(n,c){return !!USER&&USER.name===n&&USER.co===c;}
+function coName(c){return String(c==null?'':c).trim().replace(/\s+/g,' ');}
+function coKey(c){return coName(c).toLowerCase();}
+function nobr(t){return esc(t).replace(/\b([A-Z]{1,4}-\d+[A-Z]?)\b/g,'<span class="nw">$1</span>');}
+function boardRows(co){const B=store.get(BOARD_KEY,[]).filter(x=>MISSIONS.some(m=>m.id===x.m));return co?B.filter(x=>coKey(x.c)===coKey(co)):B;}
+function withRanks(L,same){let r=0;return L.map((x,i)=>{if(i===0||!same(L[i-1],x))r=i+1;return Object.assign({},x,{r});});}
+function missionStand(mid,co){const L=boardRows(co).filter(x=>x.m===mid).sort((a,b)=>b.s-a.s||a.t-b.t||(a.a||1)-(b.a||1)||a.d-b.d);return withRanks(L,(p,q)=>p.s===q.s&&p.t===q.t&&(p.a||1)===(q.a||1));}
+function overallStand(co){const P={};boardRows(co).forEach(x=>{const k=x.n+'\u0001'+x.c;const p=P[k]||(P[k]={n:x.n,c:x.c,cnt:0,tot:0,t:0,by:{}});p.cnt++;p.tot+=x.s;p.t+=x.t;p.by[x.m]=x;});
+  const L=Object.values(P).sort((a,b)=>b.cnt-a.cnt||b.tot-a.tot||a.t-b.t||a.n.localeCompare(b.n,'id'));return withRanks(L,(p,q)=>p.cnt===q.cnt&&p.tot===q.tot&&p.t===q.t);}
+function companyStand(){const C={};boardRows('').forEach(x=>{const k=coKey(x.c);const c=C[k]||(C[k]={c:coName(x.c),ppl:new Set(),cnt:0,tot:0,a:0});c.ppl.add(x.n);c.cnt++;c.tot+=x.s;if(x.g==='A')c.a++;});
+  const L=Object.values(C).map(c=>({c:c.c,p:c.ppl.size,cnt:c.cnt,avg:c.tot/c.cnt,pa:c.a/c.cnt,cov:Math.min(1,c.cnt/(c.ppl.size*MISSIONS.length))})).sort((a,b)=>Math.round(b.avg)-Math.round(a.avg)||b.cnt-a.cnt||a.c.localeCompare(b.c,'id'));
+  return withRanks(L,(p,q)=>Math.round(p.avg)===Math.round(q.avg)&&p.cnt===q.cnt);}
+function myMissionRank(mid){if(!USER)return null;const L=missionStand(mid);const me=L.find(x=>isMe(x.n,x.c));return {r:me?me.r:0,n:L.length,top:L[0]||null};}
+function myOverallRank(){if(!USER)return null;const L=overallStand();const me=L.find(x=>isMe(x.n,x.c));return me?{r:me.r,n:L.length}:null;}
+function mcRankLine(mid){const k=myMissionRank(mid);if(!k||!k.n)return '';const go='<button class="lnk" data-rk="'+mid+'">Lihat klasemen</button>';
+  if(k.r)return '<div class="mc-rank"><span>Peringkat '+k.r+' dari '+k.n+' peserta</span>'+go+'</div>';
+  return '<div class="mc-rank"><span>'+k.n+' peserta sudah menyelesaikan, skor tertinggi '+k.top.s+'</span>'+go+'</div>';}
+function scPill(x,top){if(!x)return '<span class="sc none">-</span>';return '<span class="sc g-'+x.g+(top?' top':'')+'" title="Skor '+x.s+', nilai '+x.g+' ('+GRADE_TXT[x.g]+'), waktu '+fmtTime(x.t)+', '+(x.a||1)+' percobaan'+(top?'. Skor tertinggi pada misi ini':'')+'">'+x.s+'</span>';}
+function mLabel(m){return m.code.replace('Misi ','M');}
+const REC_SUB={all:'Seluruh peserta yang pernah bermain di perangkat ini. Urutan: jumlah misi selesai, total skor, lalu total waktu. Setiap sel memuat skor terbaik peserta pada misi tersebut.',
+  m:'Rekor terbaik tiap peserta pada misi ini. Urutan: skor tertinggi, waktu tercepat, lalu percobaan paling sedikit. Hasil yang sama persis menempati peringkat yang sama.',
+  co:'Rekap hasil per perusahaan atau instansi. Urutan: rata-rata skor, lalu jumlah penyelesaian misi. Kompeten berarti nilai A, yaitu skor 90 ke atas.'};
+function recTabsHTML(){const t=(v,l,ti)=>'<button class="chip-f'+(recView===v?' on':'')+'" data-v="'+v+'" role="tab" aria-selected="'+(recView===v)+'"'+(ti?' title="'+esc(ti)+'"':'')+'>'+l+'</button>';
+  return t('all','Klasemen umum')+MISSIONS.map(m=>t(m.id,esc(mLabel(m)),m.code+': '+m.title)).join('')+'<span class="sep" aria-hidden="true"></span>'+t('co','Rekap perusahaan');}
+function recCoOptions(){const C={};boardRows('').forEach(x=>{const k=coKey(x.c);(C[k]=C[k]||{c:coName(x.c),p:new Set()}).p.add(x.n);});if(recCo&&!C[coKey(recCo)])recCo='';
+  return '<option value="">Semua perusahaan</option>'+Object.values(C).sort((a,b)=>a.c.localeCompare(b.c,'id')).map(o=>'<option value="'+esc(o.c)+'"'+(coKey(o.c)===coKey(recCo)?' selected':'')+'>'+esc(o.c)+' ('+o.p.size+' peserta)</option>').join('');}
+function recLegend(){return '<div class="rec-legend"><span><i class="g-A"></i>A, kompeten (90 ke atas)</span><span><i class="g-B"></i>B (75 sampai 89)</span><span><i class="g-C"></i>C (60 sampai 74)</span><span><i class="g-D"></i>D, belum kompeten (di bawah 60)</span><span><i class="dot"></i>skor tertinggi pada misi itu</span><span>Klik kode misi untuk membuka klasemen misinya.</span></div>';}
+function recOverallHTML(){const L=overallStand(recCo);if(!L.length)return '<p class="rec-empty">Belum ada peserta dari perusahaan ini yang menyelesaikan misi.</p>';
+  const top={};MISSIONS.forEach(m=>{let mx=-1,k=0;L.forEach(p=>{const x=p.by[m.id];if(x){k++;if(x.s>mx)mx=x.s;}});top[m.id]=k>1?mx:-1;});
+  const head='<tr><th class="c">#</th><th>Peserta</th>'+MISSIONS.map(m=>'<th class="mh"><button data-go="'+m.id+'" title="'+esc(m.code+': '+m.title)+'">'+esc(mLabel(m))+'</button></th>').join('')+'<th class="c">Selesai</th><th class="r">Total</th><th class="r">Rata-rata</th><th class="r">Waktu</th></tr>';
+  const rows=L.map(p=>'<tr'+(isMe(p.n,p.c)?' class="me"':'')+'>'+rankCell(p.r)+'<td class="who"><b>'+esc(p.n)+'</b><small>'+esc(p.c)+'</small></td>'+MISSIONS.map(m=>{const x=p.by[m.id];return '<td class="mc">'+scPill(x,x&&x.s===top[m.id])+'</td>';}).join('')+'<td class="c">'+p.cnt+'/'+MISSIONS.length+'</td><td class="r"><b>'+p.tot+'</b></td><td class="r">'+Math.round(p.tot/p.cnt)+'</td><td class="r">'+fmtTime(p.t)+'</td></tr>').join('');
+  return '<div class="tblwrap"><table class="dl rec mx">'+head+rows+'</table></div>'+recLegend();}
+function recMissionHTML(mid){const m=MISSIONS.find(x=>x.id===mid);const sec=SECTOR[m.id]||'migas';const L=missionStand(mid,recCo);
+  let h='<div class="rec-mhead s-'+sec+'"><div class="mc-icon">'+(ICONS[m.id]||'')+'</div><div><div class="brief-code">'+esc(m.code)+'<span class="brief-sector">'+esc(SECTOR_NAME[sec])+', '+esc(m.diff)+', '+m.steps.length+' langkah</span></div><h3>'+nobr(m.title)+'</h3></div></div>';
+  if(!L.length)return h+'<p class="rec-empty">Belum ada peserta'+(recCo?' dari perusahaan ini':'')+' yang menyelesaikan misi ini.</p>';
+  const n=L.length,avg=Math.round(L.reduce((a,x)=>a+x.s,0)/n),fast=Math.min(...L.map(x=>x.t)),G={A:0,B:0,C:0,D:0};L.forEach(x=>{G[x.g]=(G[x.g]||0)+1;});
+  h+='<div class="rec-stats"><div><b>'+n+'</b><span>peserta selesai</span></div><div><b>'+avg+'</b><span>rata-rata skor</span></div><div><b>'+L[0].s+'</b><span>skor tertinggi</span></div><div><b>'+fmtTime(fast)+'</b><span>waktu tercepat</span></div>'
+    +'<div><div class="dist" title="Sebaran nilai">'+['A','B','C','D'].map(g=>G[g]?'<i class="g-'+g+'" style="flex:'+G[g]+'"></i>':'').join('')+'</div><span>Sebaran nilai A '+G.A+', B '+G.B+', C '+G.C+', D '+G.D+'. Kompeten '+Math.round(G.A/n*100)+' %.</span></div></div>';
+  h+='<div class="podium">'+L.slice(0,3).map((x,i)=>'<div class="pd p'+(i+1)+(isMe(x.n,x.c)?' me':'')+'"><div class="md rnk r'+x.r+'">'+x.r+'</div><div class="nm" title="'+esc(x.n)+'">'+esc(x.n)+'</div><div class="co" title="'+esc(x.c)+'">'+esc(x.c)+'</div><div class="ps"><b>'+x.s+'</b><span class="grade sm g-'+x.g+'">'+x.g+'</span><span>'+fmtTime(x.t)+'</span></div></div>').join('')+'</div>';
+  h+='<div class="tblwrap"><table class="dl rec"><tr><th class="c">#</th><th>Peserta</th><th class="r">Skor</th><th class="c">Nilai</th><th>Keterangan</th><th class="r">Waktu</th><th class="c">Percobaan</th><th>Tanggal</th></tr>'
+    +L.map(x=>'<tr'+(isMe(x.n,x.c)?' class="me"':'')+'>'+rankCell(x.r)+'<td class="who"><b>'+esc(x.n)+'</b><small>'+esc(x.c)+'</small></td><td class="r"><b>'+x.s+'</b></td><td class="c"><span class="grade sm g-'+x.g+'">'+x.g+'</span></td><td>'+GRADE_TXT[x.g]+'</td><td class="r">'+fmtTime(x.t)+'</td><td class="c">'+(x.a||1)+'</td><td>'+fmtDate(x.d)+'</td></tr>').join('')+'</table></div>';
+  return h;}
+function recCompanyHTML(){const L=companyStand();
+  return '<div class="tblwrap"><table class="dl rec"><tr><th class="c">#</th><th>Perusahaan atau instansi</th><th class="c">Peserta</th><th class="c">Penyelesaian misi</th><th class="r">Rata-rata skor</th><th class="r">Kompeten (A)</th><th>Cakupan misi</th></tr>'
+    +L.map(c=>'<tr'+(USER&&coKey(USER.co)===coKey(c.c)?' class="me"':'')+'>'+rankCell(c.r)+'<td class="who"><b>'+esc(c.c)+'</b><small><button class="lnk" data-co="'+esc(c.c)+'">Lihat klasemen pesertanya</button></small></td><td class="c">'+c.p+'</td><td class="c">'+c.cnt+'</td><td class="r"><b>'+Math.round(c.avg)+'</b></td><td class="r">'+Math.round(c.pa*100)+' %</td><td><div class="cov"><i style="width:'+Math.round(c.cov*100)+'%"></i></div><small>'+Math.round(c.cov*100)+' % dari '+(c.p*MISSIONS.length)+' kemungkinan penyelesaian</small></td></tr>').join('')
+    +'</table></div><p class="rec-note">Cakupan misi adalah jumlah penyelesaian dibagi jumlah peserta dikali '+MISSIONS.length+' misi. Persentase kompeten dihitung dari seluruh penyelesaian misi perusahaan tersebut.</p>';}
+function recViewLabel(){if(recView==='all')return 'Klasemen umum';if(recView==='co')return 'Rekap perusahaan';const m=MISSIONS.find(x=>x.id===recView);return 'Klasemen '+m.code+': '+m.title;}
+function renderRecords(){const B=boardRows('');
+  if(recView!=='all'&&recView!=='co'&&!MISSIONS.some(m=>m.id===recView))recView='all';
+  $('#rec-tabs').innerHTML=recTabsHTML();
+  const sel=$('#rec-co');sel.innerHTML=recCoOptions();sel.disabled=recView==='co'||!B.length;
+  $('#rec-sub').textContent=REC_SUB[recView==='all'||recView==='co'?recView:'m'];
+  $('#rc-csv').disabled=!B.length;$('#rc-print').disabled=!B.length;$('#rc-reset').disabled=!B.length;
+  const scope=recCo&&recView!=='co'?'<div class="rec-scope">Ditampilkan hanya peserta dari <b>'+esc(recCo)+'</b>; peringkat dihitung di dalam perusahaan ini. <button class="lnk" data-co="">Tampilkan semua perusahaan</button></div>':'';
+  let html;
+  if(!B.length)html='<div class="rec-empty"><span class="ri">'+ICO.trophy+'</span><div><b>Klasemen masih kosong.</b><br>Selesaikan satu misi untuk mencatat skor pertama. Setiap misi yang selesai otomatis masuk ke klasemen.</div></div>';
+  else if(recView==='all')html=scope+recOverallHTML();
+  else if(recView==='co')html=recCompanyHTML();
+  else html=scope+recMissionHTML(recView);
+  $('#rec-body').innerHTML=html;
+  $('#rec-print-h').innerHTML='<div class="ph-t">LOTO Simulator, '+esc(recViewLabel())+'</div><div class="ph-s">'+(recCo&&recView!=='co'?'Perusahaan: '+esc(recCo)+'. ':'')+'Dicetak '+fmtDate(Date.now())+' dari data perangkat pelatihan ini. Nusa Safety, PT Nusa Rendra Jayatama.</div>';}
+function openRecords(view,from){recView=view||'all';recCo='';renderRecords();openFrom('#records',from||'#title');try{$('#records').scrollTop=0;}catch(e){}}
+function csvCell(v){v=String(v==null?'':v);return /[";\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function recCSV(){const R=[];
+  if(recView==='co'){R.push(['Peringkat','Perusahaan','Peserta','Penyelesaian misi','Rata-rata skor','Kompeten (A) %','Cakupan misi %']);companyStand().forEach(c=>R.push([c.r,c.c,c.p,c.cnt,Math.round(c.avg),Math.round(c.pa*100),Math.round(c.cov*100)]));}
+  else if(recView==='all'){R.push(['Peringkat','Nama','Perusahaan'].concat(MISSIONS.map(mLabel),['Misi selesai','Total skor','Rata-rata','Total waktu (j:mm:dd)']));overallStand(recCo).forEach(p=>R.push([p.r,p.n,p.c].concat(MISSIONS.map(m=>p.by[m.id]?p.by[m.id].s:''),[p.cnt,p.tot,Math.round(p.tot/p.cnt),fmtHMS(p.t)])));}
+  else{const m=MISSIONS.find(x=>x.id===recView);R.push(['Peringkat','Nama','Perusahaan','Misi','Skor','Nilai','Keterangan','Waktu (j:mm:dd)','Percobaan','Tanggal']);missionStand(recView,recCo).forEach(x=>R.push([x.r,x.n,x.c,m.code+' '+m.title,x.s,x.g,GRADE_TXT[x.g],fmtHMS(x.t),x.a||1,isoDate(x.d)]));}
+  const csv='﻿'+R.map(r=>r.map(csvCell).join(';')).join('\r\n');
+  const slug=s=>coKey(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  const name='klasemen-loto-'+(recView==='all'?'umum':recView==='co'?'perusahaan':recView)+(recCo&&recView!=='co'?'-'+slug(recCo):'')+'-'+isoDate(Date.now())+'.csv';
+  try{const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}catch(e){alert('Berkas CSV tidak dapat dibuat di browser ini.');}}
+function recPrint(){document.body.classList.add('printing-rec');const off=()=>{document.body.classList.remove('printing-rec');window.removeEventListener('afterprint',off);};window.addEventListener('afterprint',off);try{window.print();}catch(e){}setTimeout(off,1500);}
+$('#rec-tabs').addEventListener('click',e=>{const b=e.target.closest('.chip-f');if(!b)return;SFX.click();recView=b.dataset.v;renderRecords();});
+$('#rec-body').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){SFX.click();recView=g.dataset.go;renderRecords();return;}const c=e.target.closest('[data-co]');if(c){SFX.click();recCo=c.dataset.co;if(recView==='co')recView='all';renderRecords();}});
+$('#rec-co').addEventListener('change',e=>{recCo=e.target.value;renderRecords();});
+$('#rc-csv').addEventListener('click',()=>{SFX.click();recCSV();});
+$('#rc-print').addEventListener('click',()=>{SFX.click();recPrint();});
+$('#rc-reset').addEventListener('click',()=>{if(confirm('Hapus seluruh klasemen di perangkat ini? Tindakan ini tidak dapat dibatalkan. Unduh CSV terlebih dahulu bila data masih diperlukan.')){store.del(BOARD_KEY);recCo='';renderRecords();}});
 // halaman promosi sebelum misi berikutnya
 let adTimer=null;
 function showAds(nextIdx){showScreen('#ads');const b=$('#ad-next');let n=5;b.disabled=true;b.textContent='Lanjut dalam '+n+' detik';clearInterval(adTimer);adTimer=setInterval(()=>{n--;if(n<=0){clearInterval(adTimer);b.disabled=false;b.textContent='Lanjut ke misi berikutnya';}else b.textContent='Lanjut dalam '+n+' detik';},1000);
