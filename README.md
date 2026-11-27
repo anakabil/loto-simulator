@@ -39,6 +39,9 @@ Dockerfile (bukan Static), karena masuk akun, klasemen, dan podium membutuhkan s
    - `GOOGLE_CLIENT_ID` = Client ID dari Google Cloud Console (lihat bagian di bawah), boleh menyusul
    Pengaturan SMTP lain sudah bawaan: smtp.hostinger.com port 465 SSL, pengirim admin@nusasafety.co.id.
 5. Deploy, lalu periksa https://loto-simulator.nusasafety.co.id/api/health harus menampilkan `{"ok":true,...}`.
+   Deploy otomatis sudah aktif: webhook GitHub (event push) mengarah ke
+   `https://coolify.nusasafety.co.id/webhooks/source/github/events/manual` dengan secret yang sama seperti di
+   Configuration, Webhooks pada Coolify. Setiap push ke `main` langsung dideploy ulang tanpa menekan tombol Deploy.
 6. Perintah admin dijalankan dari menu Terminal kontainer di Coolify, misalnya `node admin.js users`,
    `node admin.js test-email alamat@contoh.id`, atau `node admin.js backup /data/cadangan.db`.
 
