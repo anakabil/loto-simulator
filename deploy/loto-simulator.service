@@ -1,0 +1,32 @@
+# Layanan systemd LOTO Simulator.
+# Pasang:
+#   sudo useradd --system --home /opt/loto-simulator --shell /usr/sbin/nologin loto
+#   sudo mkdir -p /var/lib/loto-simulator && sudo chown loto:loto /var/lib/loto-simulator
+#   sudo cp deploy/loto-simulator.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now loto-simulator
+# Log: sudo journalctl -u loto-simulator -f
+
+[Unit]
+Description=LOTO Simulator (akun, klasemen, podium)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=loto
+Group=loto
+WorkingDirectory=/opt/loto-simulator/server
+EnvironmentFile=/opt/loto-simulator/server/.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.js
+Restart=on-failure
+RestartSec=3
+
+# Pengerasan: proses hanya boleh menulis ke folder basis data.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/loto-simulator
+
+[Install]
+WantedBy=multi-user.target

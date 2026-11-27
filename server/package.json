@@ -1,0 +1,12 @@
+{
+  "name": "loto-simulator-server",
+  "version": "3.9.0",
+  "private": true,
+  "description": "Server LOTO Simulator: akun Google dan email, profil karakter, hasil misi, klasemen, dan podium. Tanpa dependensi npm.",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "admin": "node --disable-warning=ExperimentalWarning admin.js"
+  }
+}

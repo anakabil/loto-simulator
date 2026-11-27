@@ -1,45 +1,105 @@
-# LOTO Simulator, paket deploy Vercel
+# LOTO Simulator v3.9
 
-Isi paket:
-- index.html  : seluruh aplikasi (satu berkas, mandiri, memuat three.js dari cdnjs dan font dari Google Fonts)
-- vercel.json : header Permissions-Policy agar giroskop, layar penuh, dan WebXR diizinkan untuk mode VR
-- vo/         : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3).
-                Dimuat per misi saat misi dimulai. Folder ini harus selalu berada di samping index.html.
+Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
-## Cara 1, Vercel CLI (paling cepat, 5 menit)
+Isi repositori:
+- `index.html` : seluruh permainan (satu berkas, memuat three.js dari cdnjs dan font dari Google Fonts)
+- `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
+- `img/`       : foto latar Beranda (WebP dan JPEG)
+- `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
+- `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS
 
-1. Pasang Node.js (https://nodejs.org) bila belum ada.
-2. Buka terminal di folder ini, lalu:
-   npm install -g vercel
-   vercel login
-   vercel --prod
-3. Jawab pertanyaan: Set up and deploy? Y, pilih scope akun Anda, link to existing project? N,
-   project name: loto-simulator, directory: ./ (tekan Enter), modify settings? N.
-4. Vercel mencetak alamat produksi, misalnya https://loto-simulator.vercel.app
+Tanpa server, `index.html` tetap bisa dimainkan sebagai berkas statis (mode luring): hasil hanya tersimpan di
+browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendiri.
 
-Setiap ada versi baru, ganti index.html dan isi folder vo/, lalu jalankan lagi: vercel --prod
+## Fitur akun, profil, dan podium
 
-## Cara 2, lewat GitHub (deploy otomatis tiap perubahan)
+- Masuk dengan akun Google atau email dan kata sandi. Peserta baru langsung diarahkan ke halaman Profil.
+- Profil: nama tampilan, perusahaan, karakter (7 model, 8 warna coverall, 6 warna helm) dengan pratinjau 3D.
+- Pilihan tampil di klasemen dengan nama atau sebagai Peserta anonim (persetujuan eksplisit, UU No. 27 Tahun 2022).
+- Podium juara 3D di Beranda, dengan pilihan misi di atasnya (klasemen umum atau Misi 01 sampai 09).
+- Hasil setiap misi dikirim ke server. Bila koneksi putus, hasil disimpan di perangkat dan dikirim otomatis saat tersambung.
+- Klasemen memakai data server bila tersedia, dan data perangkat bila luring.
+- Kontrol layar sentuh untuk ponsel dan tablet: tombol arah di kiri bawah, tombol Aksi, Dokumen, Prosedur, Info di
+  kanan bawah, geser layar untuk melihat sekeliling, ketuk objek untuk memilih.
 
-1. Buat repositori baru di GitHub, unggah index.html, vercel.json, dan folder vo/.
-2. Buka https://vercel.com/new, pilih Import Git Repository, pilih repositori tadi.
-3. Framework Preset: Other. Build Command dan Output Directory dikosongkan. Klik Deploy.
-4. Setiap push ke branch utama akan otomatis dideploy.
+## Memasang di VPS (Ubuntu atau Debian)
 
-## Domain sendiri
+Kebutuhan: Node.js 22.13 atau lebih baru (tanpa paket npm tambahan), nginx, dan domain yang mengarah ke VPS.
 
-Di dashboard Vercel: Project > Settings > Domains > tambahkan misalnya loto.nusasafety.co.id,
-lalu buat record CNAME di DNS domain Anda mengarah ke cname.vercel-dns.com sesuai instruksi yang tampil.
+1. Pasang Node.js 22 LTS atau lebih baru, misalnya lewat NodeSource:
+   ```
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+   sudo apt-get install -y nodejs nginx
+   node -v
+   ```
+2. Ambil kode ke `/opt/loto-simulator`:
+   ```
+   sudo git clone https://github.com/anakabil/loto-simulator.git /opt/loto-simulator
+   ```
+3. Buat berkas konfigurasi server:
+   ```
+   sudo cp /opt/loto-simulator/server/.env.example /opt/loto-simulator/server/.env
+   sudo nano /opt/loto-simulator/server/.env
+   ```
+   Isi minimal `PUBLIC_ORIGIN` (alamat publik, misalnya `https://loto.nusasafety.co.id`) dan `GOOGLE_CLIENT_ID` (langkah di bawah).
+4. Pasang layanan systemd dan nginx sesuai petunjuk di kepala berkas `deploy/loto-simulator.service` dan
+   `deploy/nginx-loto-simulator.conf`, lalu pasang HTTPS dengan certbot.
+5. Periksa: buka `https://alamat-anda/api/health`, harus tampil `{"ok":true,...}`.
+
+Uji cepat di komputer sendiri tanpa nginx: `cd server && npm start`, lalu buka `http://localhost:8080`.
+
+## Membuat Google Client ID (untuk tombol Masuk dengan Google)
+
+1. Buka https://console.cloud.google.com, buat proyek, misalnya "LOTO Simulator".
+2. Menu APIs & Services, OAuth consent screen: pilih External, isi nama aplikasi, email dukungan, dan domain
+   (nusasafety.co.id). Cakupan cukup bawaan (email, profile, openid). Setelah selesai, tekan Publish app agar
+   bisa dipakai semua akun Google, bukan hanya pengguna uji.
+3. Menu Credentials, Create credentials, OAuth client ID, jenis Web application.
+   Authorized JavaScript origins: `https://loto.nusasafety.co.id` (tambahkan `http://localhost:8080` untuk uji lokal).
+   Redirect URI tidak diperlukan.
+4. Salin Client ID (berakhiran `.apps.googleusercontent.com`) ke `GOOGLE_CLIENT_ID` di `server/.env`, lalu
+   `sudo systemctl restart loto-simulator`. Client secret tidak dipakai dan tidak perlu disimpan.
+
+## Pekerjaan admin
+
+Jalankan dari folder `server/` sebagai pengguna layanan, misalnya `sudo -u loto npm run admin -- users`:
+
+- `node admin.js users` : daftar akun, jumlah misi, waktu daftar dan masuk terakhir
+- `node admin.js set-password <email>` : atur ulang kata sandi peserta yang lupa (semua sesinya diakhiri)
+- `node admin.js delete-user <email>` : hapus akun beserta hasilnya (permintaan penghapusan data pribadi)
+- `node admin.js export-plays [berkas.csv]` : riwayat setiap penyelesaian misi untuk catatan pelatihan
+- `node admin.js backup [berkas.db]` : cadangan basis data yang konsisten, aman dijalankan saat server hidup
+
+Disarankan menjadwalkan cadangan harian, misalnya lewat cron, dan menyimpannya di luar VPS.
+
+## Memperbarui versi
+
+```
+cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
+```
+
+## Catatan keamanan dan privasi
+
+- Kata sandi disimpan sebagai hash scrypt; sesi memakai cookie HttpOnly, SameSite=Lax, Secure di HTTPS.
+- Permintaan yang mengubah data harus berasal dari `PUBLIC_ORIGIN` yang sama (perlindungan CSRF) dan berformat JSON.
+- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, dan `img/*`;
+  berkas `.env`, basis data, dan kode server tidak bisa diunduh.
+- Bila akun email belum terverifikasi lalu pemilik email asli masuk dengan Google, kata sandi lama dicabut agar
+  pihak yang mendaftarkan email orang lain tidak bisa ikut masuk.
+- Skor dihitung di browser lalu dikirim ke server. Server memeriksa batas wajar (misi dikenal, skor 0 sampai 100,
+  durasi, percobaan) tetapi tidak bisa membuktikan skor tidak direkayasa; perlakukan klasemen sebagai alat motivasi
+  pelatihan, bukan dasar penilaian kompetensi formal.
+
+## Kredit aset
+
+Foto latar Beranda: "Night aerial view Moscow refinery" oleh Artem Svetlov, lisensi CC BY 2.0, melalui Wikimedia
+Commons (https://commons.wikimedia.org/wiki/File:Night_aerial_view_Moscow_refinery_(36640828986).jpg). Foto diperkecil,
+digelapkan, dan diberi animasi. Atribusi yang sama tercantum di halaman Kredit aplikasi.
 
 ## Catatan mode VR
 
-- HTTPS wajib untuk giroskop dan layar penuh; Vercel sudah HTTPS otomatis.
+- HTTPS wajib untuk giroskop dan layar penuh.
 - Buka alamatnya di Chrome Android, pilih misi, tekan Mulai di VR, lalu pasang ponsel di headset.
 - Bila giroskop tidak merespons, pastikan Chrome diizinkan mengakses sensor gerak
   (Chrome > Setelan > Setelan situs > Sensor gerak).
-
-## Alur pembaruan saat ini
-
-Repositori ini (github.com/anakabil/loto-simulator) sudah tersambung ke proyek Vercel loto-simulator.
-Setiap versi baru didorong langsung ke branch main, lalu Vercel mendeploy otomatis.
-Riwayat versi bisa dilihat di tab Commits, dan versi lama bisa dipulihkan dari sana bila perlu.
