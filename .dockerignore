@@ -1,0 +1,10 @@
+.git
+.github
+**/.env
+server/data
+*.db
+*.db-wal
+*.db-shm
+node_modules
+README.md
+vercel.json

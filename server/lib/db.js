@@ -49,6 +49,13 @@ CREATE TABLE IF NOT EXISTS plays (                 -- riwayat setiap penyelesaia
   at          INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS plays_user ON plays(user_id, at);
+CREATE TABLE IF NOT EXISTS resets (                -- token atur ulang kata sandi (hanya hash yang disimpan)
+  token_hash  TEXT PRIMARY KEY,
+  user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at  INTEGER NOT NULL,
+  expires_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS resets_user ON resets(user_id);
 `;
 
 function open(file) {
@@ -85,6 +92,11 @@ function open(file) {
     resOf: q('SELECT mission, score, grade, time, attempts, at FROM results WHERE user_id = ?'),
     board: q(`SELECT u.pid, u.name, u.company, u.avatar, u.show_name, r.mission, r.score, r.grade, r.time, r.attempts, r.at
       FROM results r JOIN users u ON u.id = r.user_id`),
+    rsIns: q('INSERT INTO resets (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'),
+    rsGet: q('SELECT u.* FROM resets r JOIN users u ON u.id = r.user_id WHERE r.token_hash = ? AND r.expires_at > ?'),
+    rsDelUser: q('DELETE FROM resets WHERE user_id = ?'),
+    rsPurge: q('DELETE FROM resets WHERE expires_at <= ?'),
+    emailOk: q('UPDATE users SET email_ok = 1, updated_at = ? WHERE id = ?'),
     playsAll: q(`SELECT p.at, u.email, u.name, u.company, p.mission, p.score, p.grade, p.time, p.attempts
       FROM plays p JOIN users u ON u.id = p.user_id ORDER BY p.at`),
   };
@@ -113,7 +125,11 @@ function open(file) {
     sessionCreate(tokenHash, userId, days) { const t = now(); S.sesIns.run(tokenHash, userId, t, t + days * 864e5); },
     sessionUser: (tokenHash) => S.sesGet.get(tokenHash, now()),
     sessionDelete: (tokenHash) => S.sesDel.run(tokenHash),
-    sessionPurge: () => S.sesPurge.run(now()),
+    sessionPurge: () => { S.sesPurge.run(now()); S.rsPurge.run(now()); },
+    resetCreate(tokenHash, userId, minutes) { const t = now(); S.rsDelUser.run(userId); S.rsIns.run(tokenHash, userId, t, t + minutes * 60e3); },
+    // Mengambil token sekali pakai: bila sah, seluruh token milik pengguna itu langsung dihapus.
+    resetTake(tokenHash) { const u = S.rsGet.get(tokenHash, now()); if (u) S.rsDelUser.run(u.id); return u || null; },
+    markEmailOk(id) { S.emailOk.run(now(), id); },
     saveResult(userId, r) {
       d.exec('BEGIN');
       try {

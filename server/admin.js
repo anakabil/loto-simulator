@@ -5,6 +5,7 @@
 //   node admin.js delete-user <email>        hapus akun beserta seluruh hasilnya
 //   node admin.js export-plays [berkas.csv]  ekspor riwayat penyelesaian misi (catatan pelatihan)
 //   node admin.js backup [berkas.db]         salin cadangan basis data yang konsisten (aman saat server berjalan)
+//   node admin.js test-email <alamat>        kirim email uji lewat akun SMTP admin (memeriksa SMTP_PASS)
 const path = require('node:path');
 const fs = require('node:fs');
 const readline = require('node:readline');
@@ -13,7 +14,9 @@ for (const line of (() => { try { return fs.readFileSync(path.join(__dirname, '.
   const m = /^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/.exec(line);
   if (m && !line.trim().startsWith('#') && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
 }
-const db = require('./lib/db').open(path.resolve(process.env.DB_PATH || path.join(__dirname, 'data', 'loto.db')));
+const DB_FILE = path.resolve(process.env.DB_PATH || path.join(__dirname, 'data', 'loto.db'));
+require('./lib/privdrop').dropPrivileges(DB_FILE);
+const db = require('./lib/db').open(DB_FILE);
 const auth = require('./lib/auth');
 
 const [cmd, arg] = process.argv.slice(2);
@@ -46,6 +49,15 @@ function askHidden(q) {
     if (!u) return console.error('Akun tidak ditemukan: ' + arg);
     db.deleteUser(u.id);
     console.log('Akun ' + u.email + ' beserta hasil misinya dihapus.');
+  } else if (cmd === 'test-email' && arg) {
+    const mail = require('./lib/mail');
+    const cfg = mail.configFromEnv(process.env);
+    if (!cfg.enabled) return console.error('SMTP belum aktif. Isi SMTP_PASS (dan bila perlu SMTP_USER) di server/.env atau variabel lingkungan.');
+    console.log('Mengirim email uji dari ' + cfg.from + ' lewat ' + cfg.host + ':' + cfg.port + ' (' + cfg.secure + ') ke ' + arg + ' ...');
+    try {
+      await mail.sendMail(cfg, { to: arg.trim(), subject: 'Uji email LOTO Simulator', text: 'Email uji dari server LOTO Simulator. Bila pesan ini sampai, pengaturan SMTP admin sudah benar.\n\nNusa Safety, PT Nusa Rendra Jayatama' });
+      console.log('Terkirim. Periksa kotak masuk (dan folder spam) ' + arg + '.');
+    } catch (e) { console.error('Gagal: ' + e.message); process.exitCode = 1; }
   } else if (cmd === 'backup') {
     const file = path.resolve(arg || 'cadangan-loto-' + new Date().toISOString().slice(0, 10) + '.db');
     if (fs.existsSync(file)) return console.error('Berkas sudah ada, pilih nama lain: ' + file);
@@ -60,6 +72,6 @@ function askHidden(q) {
     fs.writeFileSync(file, out);
     console.log(rows.length + ' baris ditulis ke ' + file);
   } else {
-    console.log('Pemakaian:\n  node admin.js users\n  node admin.js set-password <email>\n  node admin.js delete-user <email>\n  node admin.js export-plays [berkas.csv]\n  node admin.js backup [berkas.db]');
+    console.log('Pemakaian:\n  node admin.js users\n  node admin.js set-password <email>\n  node admin.js delete-user <email>\n  node admin.js export-plays [berkas.csv]\n  node admin.js backup [berkas.db]\n  node admin.js test-email <alamat>');
   }
 })();

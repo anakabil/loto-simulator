@@ -621,7 +621,7 @@ table.rec tr.me td{background:rgba(245,196,0,.10)}
 .a-tabs.one{grid-template-columns:1fr}
 .a-tab{border:none;background:none;color:#c9d3dd;font:600 14px var(--font);padding:9px;border-radius:9px;cursor:pointer}.a-tab.on{background:rgba(255,255,255,.13);color:#fff}.a-tab:focus-visible{outline:2px solid var(--yellow)}
 .a-links{display:flex;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
-#a-forgot-t{margin-top:8px}
+.a-forgot{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}.a-forgot .small{margin-top:0}.a-forgot .btn{margin-top:8px}#a-forgot-msg{margin-top:8px;color:#c9e9d6}
 /* profil dan karakter */
 #profile .pf-card{width:min(1100px,100%)}
 .pf-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:14px}
@@ -1144,17 +1144,17 @@ div.rec-empty{display:flex;gap:14px;align-items:center;line-height:1.5}
     <p class="lead" id="a-lead">Masuk agar hasil setiap misi tercatat di klasemen server dan karakter Anda dapat tampil di podium juara.</p>
     <div class="a-google" id="a-gwrap"><div id="a-gbtn"></div><div class="small" id="a-gmsg"></div></div>
     <div class="a-or" id="a-or"><span>atau dengan email</span></div>
-    <div class="a-tabs" role="tablist" aria-label="Masuk atau daftar"><button class="a-tab on" data-m="login" role="tab" aria-selected="true" type="button">Masuk</button><button class="a-tab" id="a-tab-reg" data-m="register" role="tab" aria-selected="false" type="button">Daftar akun baru</button></div>
+    <div class="a-tabs" id="a-tabs" role="tablist" aria-label="Masuk atau daftar"><button class="a-tab on" data-m="login" role="tab" aria-selected="true" type="button">Masuk</button><button class="a-tab" id="a-tab-reg" data-m="register" role="tab" aria-selected="false" type="button">Daftar akun baru</button></div>
     <form id="a-form" novalidate>
       <label id="a-name-l" class="hidden">Nama lengkap<input id="a-name" type="text" maxlength="60" autocomplete="name"></label>
-      <label>Email<input id="a-email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"></label>
+      <label id="a-email-l">Email<input id="a-email" type="email" maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"></label>
       <label>Kata sandi<input id="a-pw" type="password" maxlength="128" autocomplete="current-password"></label>
       <label id="a-pw2-l" class="hidden">Ulangi kata sandi<input id="a-pw2" type="password" maxlength="128" autocomplete="new-password"></label>
       <div class="err" id="a-err" role="alert"></div>
       <button class="btn primary" id="a-go" type="submit">Masuk</button>
     </form>
-    <div class="a-links"><button class="lnk" id="a-forgot" type="button">Lupa kata sandi?</button><button class="lnk" id="a-guest" type="button">Lanjut tanpa akun</button></div>
-    <p class="small hidden" id="a-forgot-t">Hubungi instruktur atau admin pelatihan untuk mengatur ulang kata sandi. Bila email Anda adalah akun Google, Anda juga dapat langsung memakai tombol Lanjutkan dengan Google.</p>
+    <div class="a-links" id="a-links"><button class="lnk" id="a-forgot" type="button">Lupa kata sandi?</button><button class="lnk" id="a-guest" type="button">Lanjut tanpa akun</button></div>
+    <div class="a-forgot hidden" id="a-forgot-box"><p class="small" id="a-forgot-t"></p><button class="btn sm" id="a-forgot-go" type="button">Kirim tautan atur ulang</button><div class="small" id="a-forgot-msg" role="status"></div></div>
     <div class="small">Kata sandi disimpan dalam bentuk hash satu arah. Dengan masuk, nama, perusahaan, dan hasil misi Anda disimpan di server pelatihan.</div>
     <div class="row" style="justify-content:center"><button class="lnk" id="a-back" type="button">Kembali ke menu awal</button></div>
   </div>
@@ -3431,13 +3431,17 @@ async function api(path,o){o=o||{};const ctl=new AbortController();const tm=setT
   catch(e){if(e.status!==undefined)throw e;const x=new Error(e.name==='AbortError'?'Server tidak merespons. Periksa koneksi internet.':'Server tidak dapat dihubungi. Periksa koneksi internet.');x.status=0;throw x;}
   finally{clearTimeout(tm);}}
 function authState(){if(!SRV.ok)return 'off';if(ME)return 'in';if(USER&&USER.uid)return 'expired';return 'guest';}
+// Token atur ulang dari tautan email dibaca sekali lalu dihapus dari alamat browser.
+function resetFromHash(){const hm=/^#reset=([A-Za-z0-9_-]{20,100})$/.exec(location.hash||'');if(!hm)return false;RESET_TOK=hm[1];try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}return true;}
+window.addEventListener('hashchange',()=>{if(resetFromHash()&&SRV.ok){if(game.running&&!game.paused)pauseGame();showAuth('reset','#title');}});
 async function srvInit(){
+  resetFromHash();
   if(location.protocol==='file:'){SRV.tried=true;titleRefresh();return;}
   try{SRV.cfg=await api('config',{timeout:6000});SRV.ok=true;}catch(e){SRV.ok=false;}
   SRV.tried=true;
   if(SRV.ok){try{applyMe(await api('me'));}catch(e){}if(ME)outboxFlush();lbRefresh().then(()=>{podiumRefresh();});}
   titleRefresh();podiumRefresh();
-  if(ME&&!ME.complete&&!$('#title').classList.contains('hidden'))showProfile(true);}
+  if(RESET_TOK&&SRV.ok)showAuth('reset','#title');else if(ME&&!ME.complete&&!$('#title').classList.contains('hidden'))showProfile(true);}
 function applyMe(r){const u=r&&r.user;
   if(!u){ME=null;if(USER&&USER.uid){USER=null;store.del('loto_user');store.del(BEST_KEY);store.del(PROG_KEY);game.suspended=false;}return;}
   const prev=USER&&USER.uid;ME=u;
@@ -3492,14 +3496,21 @@ function srvLogout(){SFX.click();const done=()=>{applyMe(null);LAST_GUEST=null;s
 
 // ---------------------------------------------------------------- layar masuk
 let aMode='login',aFrom='#title';
-function showAuth(mode,from){if(!SRV.ok){alert('Server belum terhubung. Coba beberapa saat lagi.');return;}aFrom=from||'#title';$('#a-err').textContent='';$('#a-forgot-t').classList.add('hidden');
-  const reg=SRV.cfg.emailSignup!==false;$('#a-tab-reg').classList.toggle('hidden',!reg);aSetMode(reg?mode||'login':'login');
-  const g=!!SRV.cfg.googleClientId;$('#a-gwrap').classList.toggle('hidden',!g);$('#a-or').classList.toggle('hidden',!g);
-  showScreen('#auth');if(g)gisRender();setTimeout(()=>{try{$('#a-email').focus();}catch(e){}},60);}
+function showAuth(mode,from){if(!SRV.ok){alert('Server belum terhubung. Coba beberapa saat lagi.');return;}aFrom=from||'#title';$('#a-err').textContent='';$('#a-forgot-box').classList.add('hidden');
+  const reg=SRV.cfg.emailSignup!==false;$('#a-tab-reg').classList.toggle('hidden',!reg);aSetMode(mode==='reset'?'reset':(reg?mode||'login':'login'));
+  const g=!!SRV.cfg.googleClientId&&mode!=='reset';$('#a-gwrap').classList.toggle('hidden',!g);$('#a-or').classList.toggle('hidden',!g);
+  showScreen('#auth');if(g)gisRender();setTimeout(()=>{try{$(mode==='reset'?'#a-pw':'#a-email').focus();}catch(e){}},60);}
 function aSetMode(m){aMode=m;document.querySelectorAll('#auth .a-tab').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
-  const reg=m==='register';$('#a-name-l').classList.toggle('hidden',!reg);$('#a-pw2-l').classList.toggle('hidden',!reg);$('#a-pw').autocomplete=reg?'new-password':'current-password';
-  $('#a-go').textContent=reg?'Daftar dan masuk':'Masuk';$('#a-h').textContent=reg?'Daftar akun baru':'Masuk ke LOTO Simulator';$('#a-err').textContent='';}
-async function aSubmit(e){e.preventDefault();const reg=aMode==='register';const email=$('#a-email').value.trim(),pw=$('#a-pw').value,name=$('#a-name').value.trim();const err=$('#a-err');
+  const reg=m==='register',rs=m==='reset';$('#a-tabs').classList.toggle('hidden',rs);$('#a-email-l').classList.toggle('hidden',rs);$('#a-links').classList.toggle('hidden',rs);
+  if(rs){$('#a-gwrap').classList.add('hidden');$('#a-or').classList.add('hidden');$('#a-forgot-box').classList.add('hidden');}
+  $('#a-name-l').classList.toggle('hidden',!reg);$('#a-pw2-l').classList.toggle('hidden',!(reg||rs));$('#a-pw').autocomplete=(reg||rs)?'new-password':'current-password';
+  $('#a-go').textContent=rs?'Simpan kata sandi baru':reg?'Daftar dan masuk':'Masuk';$('#a-h').textContent=rs?'Buat kata sandi baru':reg?'Daftar akun baru':'Masuk ke LOTO Simulator';
+  $('#a-lead').textContent=rs?'Masukkan kata sandi baru untuk akun Anda. Setelah disimpan, Anda langsung masuk dan sesi di perangkat lain diakhiri.':'Masuk agar hasil setiap misi tercatat di klasemen server dan karakter Anda dapat tampil di podium juara.';$('#a-err').textContent='';}
+let RESET_TOK=null;
+async function aResetSubmit(){const pw=$('#a-pw').value,err=$('#a-err');if(pw.length<8){err.textContent='Kata sandi minimal 8 karakter.';return;}if(pw!==$('#a-pw2').value){err.textContent='Ulangan kata sandi tidak sama.';return;}
+  if(!RESET_TOK){err.textContent='Tautan atur ulang tidak ditemukan. Minta tautan baru dari layar Masuk.';return;}const b=$('#a-go');b.disabled=true;b.textContent='Menyimpan...';err.textContent='';
+  try{const r=await api('auth/reset',{method:'POST',body:{token:RESET_TOK,password:pw}});RESET_TOK=null;$('#a-pw').value='';$('#a-pw2').value='';authDone(r);}catch(x){err.textContent=x.message;}finally{b.disabled=false;b.textContent='Simpan kata sandi baru';}}
+async function aSubmit(e){e.preventDefault();if(aMode==='reset')return aResetSubmit();const reg=aMode==='register';const email=$('#a-email').value.trim(),pw=$('#a-pw').value,name=$('#a-name').value.trim();const err=$('#a-err');
   if(reg&&name.length<2){err.textContent='Nama lengkap belum diisi.';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Alamat email tidak valid.';return;}
   if(pw.length<8){err.textContent='Kata sandi minimal 8 karakter.';return;}
@@ -3523,7 +3534,10 @@ async function onGoogleCred(resp){const err=$('#a-err');err.textContent='Memveri
   try{const r=await api('auth/google',{method:'POST',body:{credential:resp&&resp.credential}});err.textContent='';authDone(r);}catch(x){err.textContent=x.message;}}
 $('#auth').addEventListener('click',e=>{const t=e.target.closest('.a-tab');if(t){aSetMode(t.dataset.m);return;}});
 $('#a-form').addEventListener('submit',aSubmit);
-$('#a-forgot').addEventListener('click',()=>$('#a-forgot-t').classList.toggle('hidden'));
+$('#a-forgot').addEventListener('click',()=>{const box=$('#a-forgot-box');if(!box.classList.toggle('hidden')){const m=!!SRV.cfg.mail,ad=SRV.cfg.adminEmail||'';$('#a-forgot-go').classList.toggle('hidden',!m);$('#a-forgot-msg').textContent='';
+  $('#a-forgot-t').textContent=m?'Isi kolom Email di atas dengan email akun Anda, lalu tekan Kirim tautan atur ulang. Tautan dikirim dari '+(ad||'admin pelatihan')+' dan berlaku 30 menit.':'Hubungi instruktur atau admin pelatihan'+(ad?' di '+ad:'')+' untuk mengatur ulang kata sandi. Bila email Anda akun Google, Anda juga dapat langsung memakai tombol Lanjutkan dengan Google.';}});
+$('#a-forgot-go').addEventListener('click',async()=>{const email=$('#a-email').value.trim(),msg=$('#a-forgot-msg');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){msg.textContent='Isi dulu alamat email yang valid di kolom Email.';$('#a-email').focus();return;}
+  const b=$('#a-forgot-go');b.disabled=true;msg.textContent='Mengirim...';try{const r=await api('auth/forgot',{method:'POST',body:{email}});msg.textContent=r.message;}catch(x){msg.textContent=x.message;}finally{b.disabled=false;}});
 $('#a-guest').addEventListener('click',()=>{SFX.click();if(USER&&!USER.uid)renderMenu();else showWelcome('new');});
 $('#a-back').addEventListener('click',()=>{if(aFrom==='#debrief'&&mission)showScreen('#debrief');else showTitle();});
 

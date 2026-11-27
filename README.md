@@ -7,7 +7,8 @@ Isi repositori:
 - `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
 - `img/`       : foto latar Beranda (WebP dan JPEG)
 - `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
-- `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS
+- `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS tanpa Coolify
+- `Dockerfile` : citra kontainer untuk Coolify atau Docker (port 8080, data di volume /data)
 
 Tanpa server, `index.html` tetap bisa dimainkan sebagai berkas statis (mode luring): hasil hanya tersimpan di
 browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendiri.
@@ -22,6 +23,32 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
 - Klasemen memakai data server bila tersedia, dan data perangkat bila luring.
 - Kontrol layar sentuh untuk ponsel dan tablet: tombol arah di kiri bawah, tombol Aksi, Dokumen, Prosedur, Info di
   kanan bawah, geser layar untuk melihat sekeliling, ketuk objek untuk memilih.
+
+## Coolify di VPS Hostinger (loto-simulator.nusasafety.co.id)
+
+Repositori ini sudah berisi `Dockerfile`. Di Coolify, aplikasi LOTO Simulator harus memakai build pack
+Dockerfile (bukan Static), karena masuk akun, klasemen, dan podium membutuhkan server Node.js.
+
+1. Buka https://coolify.nusasafety.co.id, pilih aplikasi LOTO Simulator, tab Configuration.
+2. General: Build Pack `Dockerfile`, Ports Exposes `8080`. Health check (opsional): path `/api/health`.
+3. Persistent Storage, Add, Volume Mount: nama `loto-data`, Destination Path `/data`.
+   Tanpa langkah ini, akun dan hasil peserta hilang setiap kali aplikasi dideploy ulang.
+4. Environment Variables:
+   - `PUBLIC_ORIGIN` = `https://loto-simulator.nusasafety.co.id`
+   - `SMTP_PASS` = kata sandi kotak surat admin@nusasafety.co.id (Hostinger Mail)
+   - `GOOGLE_CLIENT_ID` = Client ID dari Google Cloud Console (lihat bagian di bawah), boleh menyusul
+   Pengaturan SMTP lain sudah bawaan: smtp.hostinger.com port 465 SSL, pengirim admin@nusasafety.co.id.
+5. Deploy, lalu periksa https://loto-simulator.nusasafety.co.id/api/health harus menampilkan `{"ok":true,...}`.
+6. Perintah admin dijalankan dari menu Terminal kontainer di Coolify, misalnya `node admin.js users`,
+   `node admin.js test-email alamat@contoh.id`, atau `node admin.js backup /data/cadangan.db`.
+
+## Email admin (Hostinger Mail)
+
+Tautan atur ulang kata sandi dikirim dari admin@nusasafety.co.id lewat smtp.hostinger.com (port 465, SSL).
+Cukup isi `SMTP_PASS`; nilai lain dapat diubah lewat `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
+`MAIL_FROM`, `MAIL_FROM_NAME`, dan `ADMIN_EMAIL`. Tautan berlaku 30 menit dan hanya dapat dipakai sekali.
+Uji pengiriman dengan `node admin.js test-email alamat-anda@contoh.id`. Catatan DNS nusasafety.co.id sudah memuat
+SPF dan DKIM Hostinger Mail, sehingga email tidak mudah masuk folder spam.
 
 ## Memasang di VPS (Ubuntu atau Debian)
 
@@ -42,7 +69,7 @@ Kebutuhan: Node.js 22.13 atau lebih baru (tanpa paket npm tambahan), nginx, dan 
    sudo cp /opt/loto-simulator/server/.env.example /opt/loto-simulator/server/.env
    sudo nano /opt/loto-simulator/server/.env
    ```
-   Isi minimal `PUBLIC_ORIGIN` (alamat publik, misalnya `https://loto.nusasafety.co.id`) dan `GOOGLE_CLIENT_ID` (langkah di bawah).
+   Isi minimal `PUBLIC_ORIGIN` (alamat publik, misalnya `https://loto-simulator.nusasafety.co.id`), `SMTP_PASS`, dan `GOOGLE_CLIENT_ID` (langkah di bawah).
 4. Pasang layanan systemd dan nginx sesuai petunjuk di kepala berkas `deploy/loto-simulator.service` dan
    `deploy/nginx-loto-simulator.conf`, lalu pasang HTTPS dengan certbot.
 5. Periksa: buka `https://alamat-anda/api/health`, harus tampil `{"ok":true,...}`.
@@ -56,10 +83,10 @@ Uji cepat di komputer sendiri tanpa nginx: `cd server && npm start`, lalu buka `
    (nusasafety.co.id). Cakupan cukup bawaan (email, profile, openid). Setelah selesai, tekan Publish app agar
    bisa dipakai semua akun Google, bukan hanya pengguna uji.
 3. Menu Credentials, Create credentials, OAuth client ID, jenis Web application.
-   Authorized JavaScript origins: `https://loto.nusasafety.co.id` (tambahkan `http://localhost:8080` untuk uji lokal).
+   Authorized JavaScript origins: `https://loto-simulator.nusasafety.co.id` (tambahkan `http://localhost:8080` untuk uji lokal).
    Redirect URI tidak diperlukan.
 4. Salin Client ID (berakhiran `.apps.googleusercontent.com`) ke `GOOGLE_CLIENT_ID` di `server/.env`, lalu
-   `sudo systemctl restart loto-simulator`. Client secret tidak dipakai dan tidak perlu disimpan.
+   deploy ulang (Coolify) atau `sudo systemctl restart loto-simulator`. Client secret tidak dipakai dan tidak perlu disimpan.
 
 ## Pekerjaan admin
 

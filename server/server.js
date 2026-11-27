@@ -8,6 +8,7 @@ const zlib = require('node:zlib');
 
 loadEnv(path.join(__dirname, '.env'));
 const auth = require('./lib/auth');
+const mail = require('./lib/mail');
 
 const CFG = {
   port: +process.env.PORT || 8080,
@@ -22,7 +23,11 @@ const CFG = {
   emailSignup: process.env.ALLOW_EMAIL_SIGNUP !== '0',
 };
 const VERSION = '3.9';
+require('./lib/privdrop').dropPrivileges(CFG.dbFile);
 const db = require('./lib/db').open(CFG.dbFile);
+const MAIL = mail.configFromEnv(process.env);
+const ADMIN_EMAIL = String(process.env.ADMIN_EMAIL || MAIL.from || '').trim();
+const RESET_MINUTES = 30;
 
 // Daftar yang sama dengan index.html (MISSIONS, AV_MODELS, AV_SUITS, AV_HELMS).
 const MISSIONS = ['listrik', 'pipa', 'tangki', 'limbah', 'drainase', 'lastangki', 'petro', 'kertas', 'garmen'];
@@ -152,7 +157,43 @@ const boardDirty = () => { boardCache = null; };
 const API = {
   'GET /api/health': () => ({ ok: true, version: VERSION }),
 
-  'GET /api/config': () => ({ googleClientId: CFG.googleClientId, emailSignup: CFG.emailSignup, version: VERSION }),
+  'GET /api/config': () => ({ googleClientId: CFG.googleClientId, emailSignup: CFG.emailSignup, mail: MAIL.enabled && !!CFG.origin, adminEmail: ADMIN_EMAIL, version: VERSION }),
+
+  // Lupa kata sandi: jawaban selalu sama agar tidak bisa dipakai menebak email terdaftar.
+  'POST /api/auth/forgot': async (req) => {
+    if (!MAIL.enabled) fail(503, 'mail_off', 'Pengiriman email belum diaktifkan. Hubungi admin pelatihan' + (ADMIN_EMAIL ? ' di ' + ADMIN_EMAIL : '') + '.');
+    // Tautan dibangun dari PUBLIC_ORIGIN, bukan header Host, agar tidak bisa diarahkan ke situs lain.
+    if (!CFG.origin) fail(503, 'origin_off', 'PUBLIC_ORIGIN belum diatur di server, tautan atur ulang tidak dapat dibuat.');
+    const b = await readJson(req);
+    const email = normEmail(b.email);
+    if (!EMAIL_RE.test(email)) fail(400, 'email', 'Alamat email tidak valid.');
+    if (limited('fg:' + clientIp(req), 10, 3600e3) || limited('fe:' + email, 3, 3600e3)) fail(429, 'rate', 'Terlalu banyak permintaan. Coba lagi dalam satu jam.');
+    const u = db.userByEmail(email);
+    if (u) {
+      const tok = auth.newToken();
+      db.resetCreate(auth.hashToken(tok), u.id, RESET_MINUTES);
+      const msg = mail.resetMessage({ name: u.name, email: u.email, link: CFG.origin + '/#reset=' + tok, origin: CFG.origin, minutes: RESET_MINUTES });
+      mail.sendMail(MAIL, { to: u.email, ...msg }).then(
+        () => console.log('[email] tautan atur ulang dikirim ke ' + u.email),
+        (e) => console.error('[email] gagal mengirim ke ' + u.email + ': ' + e.message));
+    }
+    return { ok: true, message: 'Bila email itu terdaftar, tautan untuk membuat kata sandi baru sudah dikirim. Periksa kotak masuk dan folder spam. Tautan berlaku ' + RESET_MINUTES + ' menit.' };
+  },
+
+  'POST /api/auth/reset': async (req, res) => {
+    if (limited('rs:' + clientIp(req), 20, 900e3)) fail(429, 'rate', 'Terlalu banyak percobaan. Coba lagi nanti.');
+    const b = await readJson(req);
+    const pw = String(b.password || ''), tok = String(b.token || '');
+    if (pw.length < 8 || pw.length > 128) fail(400, 'password', 'Kata sandi minimal 8 karakter.');
+    if (!/^[A-Za-z0-9_-]{20,100}$/.test(tok)) fail(400, 'token', 'Tautan atur ulang tidak valid. Minta tautan baru.');
+    const u = db.resetTake(auth.hashToken(tok));
+    if (!u) fail(400, 'token', 'Tautan atur ulang tidak valid, sudah dipakai, atau kedaluwarsa. Minta tautan baru.');
+    db.setPassword(u.id, auth.hashPassword(pw)); // juga mengakhiri semua sesi lama
+    db.markEmailOk(u.id); // menerima email membuktikan kepemilikan alamatnya
+    const nu = db.userById(u.id);
+    startSession(req, res, nu);
+    return meBody(nu);
+  },
 
   'GET /api/me': (req) => { const u = currentUser(req); return u ? meBody(u) : { user: null, results: [] }; },
 
@@ -357,6 +398,7 @@ if (require.main === module) {
     console.log('  basis data    : ' + CFG.dbFile);
     console.log('  masuk Google  : ' + (CFG.googleClientId ? 'aktif' : 'nonaktif (GOOGLE_CLIENT_ID kosong)'));
     console.log('  daftar email  : ' + (CFG.emailSignup ? 'aktif' : 'nonaktif'));
+    console.log('  email admin   : ' + (MAIL.enabled ? MAIL.from + ' lewat ' + MAIL.host + ':' + MAIL.port + ' (' + MAIL.secure + ')' : 'nonaktif (SMTP_PASS kosong)') + (MAIL.enabled && !CFG.origin ? ', PUBLIC_ORIGIN belum diatur' : ''));
   });
 }
 
