@@ -392,8 +392,17 @@ const server = http.createServer(async (req, res) => {
 setInterval(() => { try { db.sessionPurge(); } catch (e) { console.error('[sesi]', e); } }, 3600e3).unref();
 
 if (require.main === module) {
+  // HOST=:: mendengarkan IPv4 dan IPv6 sekaligus (pemeriksaan kesehatan Coolify memakai "localhost" yang bisa
+  // mengarah ke ::1). Bila IPv6 tidak tersedia di mesin, otomatis kembali ke 0.0.0.0.
+  server.once('error', (e) => {
+    if (CFG.host === '::' && (e.code === 'EAFNOSUPPORT' || e.code === 'EADDRNOTAVAIL')) {
+      console.warn('IPv6 tidak tersedia, server mendengarkan di 0.0.0.0');
+      CFG.host = '0.0.0.0';
+      server.listen(CFG.port, CFG.host);
+    } else throw e;
+  });
   server.listen(CFG.port, CFG.host, () => {
-    console.log('LOTO Simulator ' + VERSION + ' berjalan di http://' + CFG.host + ':' + CFG.port);
+    console.log('LOTO Simulator ' + VERSION + ' berjalan di http://' + (CFG.host.includes(':') ? '[' + CFG.host + ']' : CFG.host) + ':' + CFG.port);
     console.log('  berkas statis : ' + CFG.root);
     console.log('  basis data    : ' + CFG.dbFile);
     console.log('  masuk Google  : ' + (CFG.googleClientId ? 'aktif' : 'nonaktif (GOOGLE_CLIENT_ID kosong)'));

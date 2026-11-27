@@ -5,7 +5,7 @@
 FROM node:22-alpine
 
 ENV NODE_ENV=production \
-    HOST=0.0.0.0 \
+    HOST=:: \
     PORT=8080 \
     STATIC_DIR=/app \
     DB_PATH=/data/loto.db \
