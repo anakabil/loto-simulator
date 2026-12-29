@@ -1,10 +1,11 @@
-# LOTO Simulator v4.0
+# LOTO Simulator v4.1
 
 Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
 Isi repositori:
 - `index.html` : seluruh permainan (satu berkas, memuat three.js dari cdnjs dan font dari Google Fonts)
 - `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
+- `musik/`     : musik pembuka dan lima musik latar (MP3), komposisi orisinal yang disintesis untuk permainan ini
 - `img/`       : gambar latar Beranda (WebP dan JPEG), dirender dari adegan 3D permainan
 - `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
 - `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS tanpa Coolify
@@ -34,6 +35,22 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
   volumetrik, dan kedalaman ruang saat percakapan. Ketiga efek kamera dapat dimatikan di Konfigurasi. Pada kualitas
   Ringan dan mode VR efek kamera tidak dijalankan. Kualitas turun otomatis bila perangkat berat.
 - Personel bergerak dengan rangka tulang, melakukan aktivitas berulang, dan bibirnya mengikuti rekaman suara.
+
+## Panah petunjuk, percakapan, dan musik (v4.1)
+
+- Panah kuning di lantai dan di atas objek menuntun ke langkah yang sedang berjalan pada setiap misi. Jalurnya dihitung
+  ulang dari posisi pemain dan menghindari rintangan. Bila objek di luar pandangan, panah di layar menunjukkan arah dan
+  jaraknya. Panah dapat dimatikan di Konfigurasi, misalnya untuk ujian.
+- Percakapan: personel tampil di kiri layar, teks di kanan. Pada ponsel tegak, personel di atas dan teks di bawah.
+  Ketuk atau klik di mana saja untuk melanjutkan.
+- Ponsel dan tablet: Prosedur dan Info terbuka sebagai panel di sisi kiri dan tidak menutupi tombol. Ukuran teks di semua
+  layar menyesuaikan tinggi layar.
+- VR: panel dialog, pilihan, dokumen, dan menu diam di ruang, sehingga tombolnya dapat ditatap. Sentuhan di mana saja
+  melanjutkan percakapan.
+- Musik latar dipilih di Konfigurasi atau menu jeda: Pagi Ceria, Tropis Riang, Santai Sore, Petualangan, Nusantara Ceria,
+  atau tanpa musik. Hanya lagu yang dipilih yang diunduh. Musik mengecil otomatis saat personel berbicara.
+- Pembuka memakai musik sendiri. Browser melarang suara sebelum ada sentuhan, karena itu pengunjung lama melihat tombol
+  Mulai lebih dahulu.
 
 ## Coolify di VPS Hostinger (loto-simulator.nusasafety.co.id)
 
@@ -124,7 +141,7 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 - Kata sandi disimpan sebagai hash scrypt; sesi memakai cookie HttpOnly, SameSite=Lax, Secure di HTTPS.
 - Permintaan yang mengubah data harus berasal dari `PUBLIC_ORIGIN` yang sama (perlindungan CSRF) dan berformat JSON.
-- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, dan `img/*`;
+- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, `musik/*.mp3`, dan `img/*`;
   berkas `.env`, basis data, dan kode server tidak bisa diunduh.
 - Bila akun email belum terverifikasi lalu pemilik email asli masuk dengan Google, kata sandi lama dicabut agar
   pihak yang mendaftarkan email orang lain tidak bisa ikut masuk.

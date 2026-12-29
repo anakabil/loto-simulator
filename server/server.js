@@ -1,5 +1,5 @@
 'use strict';
-// LOTO Simulator, server aplikasi: menyajikan index.html dan vo/, serta API akun, profil, hasil misi, dan klasemen.
+// LOTO Simulator, server aplikasi: menyajikan index.html, vo/, musik/, dan img/, serta API akun, profil, hasil misi, dan klasemen.
 // Tanpa dependensi npm. Butuh Node.js 22.13 atau lebih baru (node:sqlite).
 const http = require('node:http');
 const fs = require('node:fs');
@@ -22,7 +22,7 @@ const CFG = {
   sessionDays: Math.max(1, +process.env.SESSION_DAYS || 30),
   emailSignup: process.env.ALLOW_EMAIL_SIGNUP !== '0',
 };
-const VERSION = '4.0';
+const VERSION = '4.1';
 require('./lib/privdrop').dropPrivileges(CFG.dbFile);
 const db = require('./lib/db').open(CFG.dbFile);
 const MAIL = mail.configFromEnv(process.env);
@@ -312,7 +312,7 @@ const API = {
   },
 };
 
-// ---------------------------------------------------------------- berkas statis (hanya index.html dan vo/*.mp3)
+// ---------------------------------------------------------------- berkas statis (hanya index.html, vo/*.mp3, musik/*.mp3, dan img/*)
 const STATIC = { index: null };
 function indexFile() {
   const file = path.join(CFG.root, 'index.html');
@@ -342,9 +342,9 @@ function serveStatic(req, res, pathname) {
     res.writeHead(200, { ...BASE_HEADERS, 'Content-Type': { webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' }[im[2]], 'Cache-Control': 'public, max-age=2592000', 'Content-Length': st.size });
     return req.method === 'HEAD' ? res.end() : fs.createReadStream(file).pipe(res);
   }
-  const m = /^\/vo\/([A-Za-z0-9_-]{1,40}\.mp3)$/.exec(pathname);
+  const m = /^\/(vo|musik)\/([A-Za-z0-9_-]{1,40}\.mp3)$/.exec(pathname);
   if (m) {
-    const file = path.join(CFG.root, 'vo', m[1]);
+    const file = path.join(CFG.root, m[1], m[2]);
     let st;
     try { st = fs.statSync(file); } catch (e) { return notFound(res); }
     const head = { ...BASE_HEADERS, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=604800', 'Accept-Ranges': 'bytes' };
