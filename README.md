@@ -1,11 +1,11 @@
-# LOTO Simulator v3.9
+# LOTO Simulator v4.0
 
 Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
 Isi repositori:
 - `index.html` : seluruh permainan (satu berkas, memuat three.js dari cdnjs dan font dari Google Fonts)
 - `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
-- `img/`       : foto latar Beranda (WebP dan JPEG)
+- `img/`       : gambar latar Beranda (WebP dan JPEG), dirender dari adegan 3D permainan
 - `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
 - `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS tanpa Coolify
 - `Dockerfile` : citra kontainer untuk Coolify atau Docker (port 8080, data di volume /data)
@@ -21,8 +21,19 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
 - Podium juara 3D di Beranda, dengan pilihan misi di atasnya (klasemen umum atau Misi 01 sampai 09).
 - Hasil setiap misi dikirim ke server. Bila koneksi putus, hasil disimpan di perangkat dan dikirim otomatis saat tersambung.
 - Klasemen memakai data server bila tersedia, dan data perangkat bila luring.
-- Kontrol layar sentuh untuk ponsel dan tablet: tombol arah di kiri bawah, tombol Aksi, Dokumen, Prosedur, Info di
-  kanan bawah, geser layar untuk melihat sekeliling, ketuk objek untuk memilih.
+
+## Tampilan, kontrol, dan grafis (v4.0)
+
+- Kunjungan pertama: pilih perangkat (ponsel atau tablet, laptop atau PC, headset VR), lalu adegan pembuka sekitar
+  10 detik yang ditutup logo Nusa Safety. Pembuka diputar satu kali tiap sesi browser dan bisa dilewati.
+- Ponsel: tuas analog di kiri bawah, tombol ikon Aksi, Lari, Petunjuk, Dokumen, Prosedur, dan Info di kanan bawah.
+- PC: daftar tombol pintas kecil di kiri bawah layar, radar area kerja, dan tombol Q untuk petunjuk arah.
+- Kartu misi menampilkan langkah berjalan, jumlah tindakan, dan posisi checkpoint. Pita pengumuman muncul saat
+  langkah selesai dan langkah baru dimulai. Petunjuk arah tidak mengurangi skor, tetapi jumlahnya tercatat di akhir.
+- Grafis: material PBR dengan butiran, tonjolan, dan goresan halus, satu matahari dengan cahaya pantul, berkas cahaya
+  volumetrik, dan kedalaman ruang saat percakapan. Ketiga efek kamera dapat dimatikan di Konfigurasi. Pada kualitas
+  Ringan dan mode VR efek kamera tidak dijalankan. Kualitas turun otomatis bila perangkat berat.
+- Personel bergerak dengan rangka tulang, melakukan aktivitas berulang, dan bibirnya mengikuti rekaman suara.
 
 ## Coolify di VPS Hostinger (loto-simulator.nusasafety.co.id)
 
@@ -123,9 +134,9 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 ## Kredit aset
 
-Foto latar Beranda: "Night aerial view Moscow refinery" oleh Artem Svetlov, lisensi CC BY 2.0, melalui Wikimedia
-Commons (https://commons.wikimedia.org/wiki/File:Night_aerial_view_Moscow_refinery_(36640828986).jpg). Foto diperkecil,
-digelapkan, dan diberi animasi. Atribusi yang sama tercantum di halaman Kredit aplikasi.
+Latar Beranda dan adegan pembuka dirender dari adegan 3D permainan ini sendiri. Huruf antarmuka memakai Fredoka dan
+Nunito (SIL Open Font License 1.1), disematkan di dalam `index.html`. Huruf papan nama dan dokumen kerja memakai
+Barlow dari Google Fonts (SIL Open Font License 1.1).
 
 ## Catatan mode VR
 
