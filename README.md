@@ -1,4 +1,4 @@
-# LOTO Simulator v4.2
+# LOTO Simulator v4.3
 
 Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
@@ -73,6 +73,22 @@ sampai 36 per misi.
   0225:2020), kemudian OSHA 29 CFR 1910.146 dan 1910.147, NFPA 70E, NFPA 51B, API RP 2009 dan 2016. Prosedur khusus
   fasilitas tetap menjadi acuan utama di lapangan.
 - Simbol sembilan misi digambar ulang mengikuti objek kerjanya, dan baris klasemen di kartu misi dirapikan.
+
+## Personel bekerja di lapangan (v4.3)
+
+Setiap personel berjalan ke titik tugasnya, mengerjakan tugas itu, lalu kembali. Status yang sedang dikerjakan tampil di
+bawah nama personel. Tugas dibaca dari keadaan misi, sehingga tetap benar setelah mengulang dari checkpoint.
+
+- Petugas deteksi gas: berjalan ke titik ukur, mengukur tiga titik atau lapisan dengan probe, lalu menyebutkan hasilnya.
+  Hasil baru tercatat setelah pembacaan selesai. Sesudah itu petugas siaga dengan detektor di area kerja.
+- Fire watch: berjaga di depan titik las sambil memegang APAR sampai masa pengawasan selesai.
+- Attendant: menjaga akses masuk dan mencatat entrant. Tim penyelamat memeriksa perlengkapan lalu siaga di dekat akses.
+- Tim kerja: memasang gembok pribadi di kotak kunci, lalu mengerjakan tugasnya (mengelas dengan busur, percikan, dan
+  tameng las, masuk lewat manhole, turun ke pit dengan tripod, atau memakai kunci pas). Laporan selesai diberikan
+  setelah tim kembali, kemudian gembok pribadi dilepas dan tim menuju posisi aman.
+- Penanggung jawab area memeriksa kotak kunci sebelum memberi persetujuan. Operator menuju ruang kontrol setelah menerima
+  pemberitahuan. Sopir truk vakum menjaga selang selama penyedotan.
+- Kotak dialog dan teksnya menyesuaikan ukuran layar laptop dan PC.
 
 ## Coolify di VPS Hostinger (loto-simulator.nusasafety.co.id)
 

@@ -22,7 +22,7 @@ const CFG = {
   sessionDays: Math.max(1, +process.env.SESSION_DAYS || 30),
   emailSignup: process.env.ALLOW_EMAIL_SIGNUP !== '0',
 };
-const VERSION = '4.2';
+const VERSION = '4.3';
 require('./lib/privdrop').dropPrivileges(CFG.dbFile);
 const db = require('./lib/db').open(CFG.dbFile);
 const MAIL = mail.configFromEnv(process.env);
