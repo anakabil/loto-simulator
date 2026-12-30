@@ -1,4 +1,4 @@
-# LOTO Simulator v4.1
+# LOTO Simulator v4.2
 
 Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
@@ -6,6 +6,7 @@ Isi repositori:
 - `index.html` : seluruh permainan (satu berkas, memuat three.js dari cdnjs dan font dari Google Fonts)
 - `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
 - `musik/`     : musik pembuka dan lima musik latar (MP3), komposisi orisinal yang disintesis untuk permainan ini
+- `video/`     : video pembuka 1080p dan 720p (MP4 H.264, tanpa suara, musiknya dari `musik/pembuka.mp3`)
 - `img/`       : gambar latar Beranda (WebP dan JPEG), dirender dari adegan 3D permainan
 - `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
 - `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS tanpa Coolify
@@ -25,8 +26,8 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
 
 ## Tampilan, kontrol, dan grafis (v4.0)
 
-- Kunjungan pertama: pilih perangkat (ponsel atau tablet, laptop atau PC, headset VR), lalu adegan pembuka sekitar
-  10 detik yang ditutup logo Nusa Safety. Pembuka diputar satu kali tiap sesi browser dan bisa dilewati.
+- Kunjungan pertama: pilih perangkat (ponsel atau tablet, laptop atau PC, headset VR), lalu video pembuka
+  yang ditutup logo LOTO Simulator dengan tulisan by Nusa Safety. Pembuka diputar satu kali tiap sesi browser dan bisa dilewati.
 - Ponsel: tuas analog di kiri bawah, tombol ikon Aksi, Lari, Petunjuk, Dokumen, Prosedur, dan Info di kanan bawah.
 - PC: daftar tombol pintas kecil di kiri bawah layar, radar area kerja, dan tombol Q untuk petunjuk arah.
 - Kartu misi menampilkan langkah berjalan, jumlah tindakan, dan posisi checkpoint. Pita pengumuman muncul saat
@@ -38,8 +39,7 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
 
 ## Panah petunjuk, percakapan, dan musik (v4.1)
 
-- Panah kuning di lantai dan di atas objek menuntun ke langkah yang sedang berjalan pada setiap misi. Jalurnya dihitung
-  ulang dari posisi pemain dan menghindari rintangan. Bila objek di luar pandangan, panah di layar menunjukkan arah dan
+- Panah kuning di atas objek menandai langkah yang sedang berjalan pada setiap misi. Bila objek di luar pandangan, panah di layar menunjukkan arah dan
   jaraknya. Panah dapat dimatikan di Konfigurasi, misalnya untuk ujian.
 - Percakapan: personel tampil di kiri layar, teks di kanan. Pada ponsel tegak, personel di atas dan teks di bawah.
   Ketuk atau klik di mana saja untuk melanjutkan.
@@ -51,6 +51,28 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
   atau tanpa musik. Hanya lagu yang dipilih yang diunduh. Musik mengecil otomatis saat personel berbicara.
 - Pembuka memakai musik sendiri. Browser melarang suara sebelum ada sentuhan, karena itu pengunjung lama melihat tombol
   Mulai lebih dahulu.
+
+## Peralatan dan urutan kerja (v4.2)
+
+Setiap misi dikaji ulang terhadap praktik pekerjaan isolasi energi di migas dan manufaktur. Jumlah langkah kini 24
+sampai 36 per misi.
+
+- Semua misi: papan APD sesuai izin kerja, papan LOTO (gembok pribadi, hasp, tag, log), kerucut dan rambu batas area,
+  serta kotak kunci kelompok. Kunci disimpan di kotak sebelum serah terima dan baru diambil setelah tim menyatakan selesai.
+- Misi 1: valve discharge V-101 ditutup dan dikunci, lalu uji putar singkat sebelum pompa dikembalikan ke operasi.
+- Misi 2 dan 6: klem massa mesin las di dekat titik las, pemantau gas, serta uji bocor setelah blind dilepas.
+- Misi 3 dan 4: blind tambahan pada nitrogen (F-305) dan air bilas (F-403), kabel bonding, tali penyelamat dan alat
+  bantu napas, pemantau gas menerus, serta uji bocor.
+- Misi 5: bonding truk vakum, sumbat pipa, tripod dan winch, tali penyelamat, serta pemantau gas.
+- Misi 7: valve nitrogen V-710 dikunci dan diberi blind F-705, bleed hidrolik V-707 dikunci terbuka, serta uji bocor.
+- Misi 8: vent udara V-802 dikunci pada posisi terbuka agar tekanan tidak terkumpul kembali.
+- Misi 9: pentanahan sementara pada busbar, uji tahanan isolasi, dan uji urutan fasa sebelum beban disambung.
+- Valve bleed dan vent dikunci pada posisi terbuka. Perlengkapan yang dilewati menimbulkan kejadian dengan penjelasan
+  dan dasar acuannya. Checkpoint menjadi empat, ditambah satu setelah kunci disimpan di kotak kelompok.
+- Rujukan utama: Permenaker 12/2015, 11/2023, 5/2018, 37/2016, dan 38/2016, PER.08/MEN/VII/2010, PUIL 2020 (SNI
+  0225:2020), kemudian OSHA 29 CFR 1910.146 dan 1910.147, NFPA 70E, NFPA 51B, API RP 2009 dan 2016. Prosedur khusus
+  fasilitas tetap menjadi acuan utama di lapangan.
+- Simbol sembilan misi digambar ulang mengikuti objek kerjanya, dan baris klasemen di kartu misi dirapikan.
 
 ## Coolify di VPS Hostinger (loto-simulator.nusasafety.co.id)
 
@@ -141,7 +163,7 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 - Kata sandi disimpan sebagai hash scrypt; sesi memakai cookie HttpOnly, SameSite=Lax, Secure di HTTPS.
 - Permintaan yang mengubah data harus berasal dari `PUBLIC_ORIGIN` yang sama (perlindungan CSRF) dan berformat JSON.
-- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, `musik/*.mp3`, dan `img/*`;
+- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, `musik/*.mp3`, `video/*.mp4`, dan `img/*`;
   berkas `.env`, basis data, dan kode server tidak bisa diunduh.
 - Bila akun email belum terverifikasi lalu pemilik email asli masuk dengan Google, kata sandi lama dicabut agar
   pihak yang mendaftarkan email orang lain tidak bisa ikut masuk.
@@ -151,7 +173,9 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 ## Kredit aset
 
-Latar Beranda dan adegan pembuka dirender dari adegan 3D permainan ini sendiri. Huruf antarmuka memakai Fredoka dan
+Latar Beranda dirender dari adegan 3D permainan ini sendiri. Video pembuka disunting dari rekaman stok berlisensi gratis
+Magnific (Freepik), yang mensyaratkan pencantuman sumber, ditambah satu adegan gembok yang gambarnya dibuat dengan AI.
+Huruf antarmuka memakai Fredoka dan
 Nunito (SIL Open Font License 1.1), disematkan di dalam `index.html`. Huruf papan nama dan dokumen kerja memakai
 Barlow dari Google Fonts (SIL Open Font License 1.1).
 
