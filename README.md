@@ -1,4 +1,4 @@
-# LOTO Simulator v4.3
+# LOTO Simulator v4.4
 
 Simulasi orang pertama pengendalian energi berbahaya (lockout tagout) karya Nusa Safety, PT Nusa Rendra Jayatama.
 
@@ -6,7 +6,6 @@ Isi repositori:
 - `index.html` : seluruh permainan (satu berkas, memuat three.js dari cdnjs dan font dari Google Fonts)
 - `vo/`        : rekaman suara dialog (MP3, nama berkas sesuai ID naskah, misalnya PJA-001.mp3)
 - `musik/`     : musik pembuka dan lima musik latar (MP3), komposisi orisinal yang disintesis untuk permainan ini
-- `video/`     : video pembuka 1080p dan 720p (MP4 H.264, tanpa suara, musiknya dari `musik/pembuka.mp3`)
 - `img/`       : gambar latar Beranda (WebP dan JPEG), dirender dari adegan 3D permainan
 - `server/`    : server Node.js untuk akun (Google dan email), profil karakter, hasil misi, klasemen, dan podium
 - `deploy/`    : contoh konfigurasi nginx dan layanan systemd untuk VPS tanpa Coolify
@@ -26,8 +25,8 @@ browser, tombol Masuk tidak tampil, dan podium memakai data perangkat itu sendir
 
 ## Tampilan, kontrol, dan grafis (v4.0)
 
-- Kunjungan pertama: pilih perangkat (ponsel atau tablet, laptop atau PC, headset VR), lalu video pembuka
-  yang ditutup logo LOTO Simulator dengan tulisan by Nusa Safety. Pembuka diputar satu kali tiap sesi browser dan bisa dilewati.
+- Kunjungan pertama: pilih perangkat (ponsel atau tablet, laptop atau PC, headset VR), lalu pembuka sinematik
+  sekitar sepuluh detik yang ditutup logo LOTO Simulator dengan tulisan by Nusa Safety. Pembuka diputar satu kali tiap sesi browser dan bisa dilewati.
 - Ponsel: tuas analog di kiri bawah, tombol ikon Aksi, Lari, Petunjuk, Dokumen, Prosedur, dan Info di kanan bawah.
 - PC: daftar tombol pintas kecil di kiri bawah layar, radar area kerja, dan tombol Q untuk petunjuk arah.
 - Kartu misi menampilkan langkah berjalan, jumlah tindakan, dan posisi checkpoint. Pita pengumuman muncul saat
@@ -73,6 +72,17 @@ sampai 36 per misi.
   0225:2020), kemudian OSHA 29 CFR 1910.146 dan 1910.147, NFPA 70E, NFPA 51B, API RP 2009 dan 2016. Prosedur khusus
   fasilitas tetap menjadi acuan utama di lapangan.
 - Simbol sembilan misi digambar ulang mengikuti objek kerjanya, dan baris klasemen di kartu misi dirapikan.
+
+## Pembuka sinematik (v4.4)
+
+Pembuka dirender langsung oleh mesin permainan, bukan berkas video, sehingga tajam di semua ukuran layar.
+
+- Tiga adegan masing-masing 2,4 detik: Kenali energinya (lokasi kerja), Kunci sumbernya (sakelar diputar ke OFF lalu
+  dipasangi gembok dan tag), Pastikan aman (pekerja melambai). Penutupnya logo LOTO Simulator by Nusa Safety, 3,2 detik.
+- Musik `musik/pembuka.mp3` bertempo 150 ketukan per menit, enam ketukan per adegan, puncaknya jatuh saat logo tampil.
+  Bila durasi adegan (`INSHOT`) diubah, musiknya perlu disesuaikan, dan angka `?v=` pada `musicGet` dinaikkan.
+- Pembuka dapat dilewati dengan klik, ketukan, atau tombol apa saja, dan dapat diputar ulang dari Beranda. Pada perangkat
+  dengan pengaturan kurangi gerakan, hanya logo yang tampil.
 
 ## Personel bekerja di lapangan (v4.3)
 
@@ -179,7 +189,7 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 - Kata sandi disimpan sebagai hash scrypt; sesi memakai cookie HttpOnly, SameSite=Lax, Secure di HTTPS.
 - Permintaan yang mengubah data harus berasal dari `PUBLIC_ORIGIN` yang sama (perlindungan CSRF) dan berformat JSON.
-- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, `musik/*.mp3`, `video/*.mp4`, dan `img/*`;
+- Percobaan masuk dan pendaftaran dibatasi lajunya. Server hanya menyajikan `index.html`, `vo/*.mp3`, `musik/*.mp3`, dan `img/*`;
   berkas `.env`, basis data, dan kode server tidak bisa diunduh.
 - Bila akun email belum terverifikasi lalu pemilik email asli masuk dengan Google, kata sandi lama dicabut agar
   pihak yang mendaftarkan email orang lain tidak bisa ikut masuk.
@@ -189,9 +199,8 @@ cd /opt/loto-simulator && sudo git pull && sudo systemctl restart loto-simulator
 
 ## Kredit aset
 
-Latar Beranda dirender dari adegan 3D permainan ini sendiri. Video pembuka disunting dari rekaman stok berlisensi gratis
-Magnific (Freepik), yang mensyaratkan pencantuman sumber, ditambah satu adegan gembok yang gambarnya dibuat dengan AI.
-Huruf antarmuka memakai Fredoka dan
+Latar Beranda dan pembuka dirender dari adegan 3D permainan ini sendiri. Musik pembuka dan musik latar adalah komposisi
+orisinal yang disintesis untuk permainan ini. Huruf antarmuka memakai Fredoka dan
 Nunito (SIL Open Font License 1.1), disematkan di dalam `index.html`. Huruf papan nama dan dokumen kerja memakai
 Barlow dari Google Fonts (SIL Open Font License 1.1).
 

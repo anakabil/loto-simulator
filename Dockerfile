@@ -1,5 +1,5 @@
 # LOTO Simulator untuk Coolify (build pack Dockerfile) atau Docker biasa.
-# Satu kontainer berisi permainan (index.html, vo/, musik/, video/, img/) dan server akun, klasemen, serta podium.
+# Satu kontainer berisi permainan (index.html, vo/, musik/, img/) dan server akun, klasemen, serta podium.
 # Basis data SQLite disimpan di /data: pasang penyimpanan persisten (volume) ke /data agar data tidak hilang saat deploy ulang.
 # Proses dimulai sebagai root hanya untuk menyiapkan /data, lalu server menurunkan hak aksesnya ke pengguna "node".
 FROM node:22-alpine
@@ -17,7 +17,6 @@ COPY index.html ./
 COPY img ./img
 COPY vo ./vo
 COPY musik ./musik
-COPY video ./video
 COPY server ./server
 RUN mkdir -p /data && chown node:node /data
 

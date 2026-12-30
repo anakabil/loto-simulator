@@ -1408,9 +1408,7 @@ body.mo #prompt{display:none!important}
 #pause .ib-row.novr{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:560px){#pause .ib-row,#pause .ib-row.novr{grid-template-columns:repeat(6,minmax(0,1fr))}#pause .ib-row>.ib{grid-column:span 2}#pause .ib-row.novr>#p-menu,#pause .ib-row.novr>#p-title{grid-column:span 3}}
 /* panel Prosedur dan Info pada layar sentuh dapat digulir dengan jari */
 body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch-action:none;overscroll-behavior:contain;overflow-y:auto}
-/* v4.2: video pembuka */
-#intro .in-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b1a2a;opacity:0;transition:opacity .25s;pointer-events:none}#intro.on .in-vid,#intro.logo .in-vid{opacity:1}#intro.on{background:#0b1a2a}
-#intro .in-cap{bottom:calc(8vh + env(safe-area-inset-bottom,0px));z-index:1}
+/* v4.2: kartu logo pembuka */
 #intro .in-logo{gap:clamp(6px,1.8vh,18px)}#intro .in-logo img{width:min(620px,78vw,68vh)}
 #intro .in-by{font:600 clamp(20px,3.4vw,38px)/1.15 var(--font-h);color:var(--ink);letter-spacing:.01em}#intro .in-by small{font-size:.72em;font-weight:600;color:#3a5570}#intro.logo .in-by{animation-delay:.42s}
 /* ===================== v4.2: kartu misi, baris klasemen terpisah ===================== */
@@ -1440,6 +1438,10 @@ body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch
 #dialog.av .who{left:calc(var(--du)*2.2)}
 #hud.dlg #toasts{width:min(24vw,460px)}
 }
+/* v4.4: pembuka sinematik 3D, ditutup logo LOTO Simulator */
+#intro .bar{position:absolute;left:0;right:0;height:9.5vh;background:#0d2136;transition:transform .7s cubic-bezier(.3,.8,.3,1)}#intro .bar.t{top:0;transform:translateY(-100%)}#intro .bar.b{bottom:0;transform:translateY(100%)}#intro.on .bar{transform:none}#intro.logo .bar.t{transform:translateY(-100%)}#intro.logo .bar.b{transform:translateY(100%)}
+#intro .in-cap{bottom:calc(14vh + env(safe-area-inset-bottom,0px))}
+@media(max-height:480px){#intro .in-skip{font-size:12px;padding:5px 11px;gap:6px;bottom:calc(4.75vh - 14px + env(safe-area-inset-bottom,0px))}#intro .in-skip svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -1542,7 +1544,7 @@ body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch
       <div class="ib-row dash-ib"><button class="ib sm" id="b-help" title="Instruksi permainan"><span class="ib-ico" data-ico="help"></span><span class="ib-l">Instruksi permainan</span></button><button class="ib sm" id="b-rank" title="Klasemen peserta tiap misi"><span class="ib-ico" data-ico="trophy"></span><span class="ib-l">Klasemen</span></button><button class="ib sm" id="b-cfg" title="Konfigurasi"><span class="ib-ico" data-ico="gear"></span><span class="ib-l">Konfigurasi</span></button><button class="ib sm" id="b-refs" title="Referensi"><span class="ib-ico" data-ico="book"></span><span class="ib-l">Referensi</span></button><button class="ib sm" id="b-title" title="Beranda"><span class="ib-ico" data-ico="home"></span><span class="ib-l">Beranda</span></button></div>
     </div>
     <div id="mcards" class="dash-grid"></div>
-    <div class="dash-foot">LOTO Simulator v4.3. Urutan misi mengikuti tahapan pengendalian energi OSHA 29 CFR 1910.147 dan ANSI/ASSP Z244.1, dengan konteks regulasi nasional. Simulasi ini alat bantu pelatihan, bukan pengganti prosedur LOTO dan sistem izin kerja spesifik tiap fasilitas. Dimainkan di komputer dengan mouse dan keyboard, atau di ponsel dengan headset VR lewat tombol Mulai di VR.</div>
+    <div class="dash-foot">LOTO Simulator v4.4. Urutan misi mengikuti tahapan pengendalian energi OSHA 29 CFR 1910.147 dan ANSI/ASSP Z244.1, dengan konteks regulasi nasional. Simulasi ini alat bantu pelatihan, bukan pengganti prosedur LOTO dan sistem izin kerja spesifik tiap fasilitas. Dimainkan di komputer dengan mouse dan keyboard, atau di ponsel dengan headset VR lewat tombol Mulai di VR.</div>
   </div>
 </div>
 
@@ -1678,7 +1680,7 @@ body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch
       <div class="pod-foot"><span id="pod-src">Memuat data podium</span><button class="lnk" id="pod-more">Lihat klasemen lengkap</button></div>
     </section>
     <div class="tstatus" id="tstatus" aria-live="polite"></div>
-    <div class="tfoot"><span class="tby"><span class="nlogo sm"><img data-logo="nusa" alt="Nusa Safety"></span><span>LOTO Simulator v4.3<br>dikembangkan oleh PT Nusa Rendra Jayatama</span></span><span class="tcorner"><button class="tc4" id="t-film" type="button" title="Putar ulang pembuka" aria-label="Putar ulang pembuka" data-ico="film"></button><button class="tc4" id="t-dev" type="button"></button></span></div>
+    <div class="tfoot"><span class="tby"><span class="nlogo sm"><img data-logo="nusa" alt="Nusa Safety"></span><span>LOTO Simulator v4.4<br>dikembangkan oleh PT Nusa Rendra Jayatama</span></span><span class="tcorner"><button class="tc4" id="t-film" type="button" title="Putar ulang pembuka" aria-label="Putar ulang pembuka" data-ico="film"></button><button class="tc4" id="t-dev" type="button"></button></span></div>
   </div>
 </div>
 
@@ -1693,7 +1695,7 @@ body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch
 </div>
 
 <div id="intro" class="hidden" aria-label="Pembuka LOTO Simulator">
-  <video class="in-vid" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+  <div class="bar t"></div><div class="bar b"></div>
   <div class="in-cap"></div>
   <div class="in-logo"><div class="in-shine"></div><img data-logo="loto" alt="LOTO Simulator"><div class="in-by"><small>by</small> Nusa Safety</div></div>
   <div class="in-load"><img data-logo="loto" alt="LOTO Simulator"><div class="in-prep"><div class="in-pb"><i></i></div>Menyiapkan pembuka</div><button class="in-gate" type="button"><i data-ico="play"></i>Mulai</button></div>
@@ -1834,7 +1836,7 @@ body.touch.sheet #checklist,body.touch.sheet #cluecard{pointer-events:auto;touch
       <h4>Dasar teknis</h4>
       <p>Urutan prosedur mengacu pada OSHA 29 CFR 1910.147, ANSI/ASSP Z244.1, NFPA 70E, API RP 2016, API RP 2009, serta Permenaker dan pedoman nasional. Daftar lengkapnya ada di halaman Referensi.</p>
       <h4>Aset dan pustaka</h4>
-      <ul><li>Mesin 3D: three.js (lisensi MIT).</li><li>Model karakter pekerja, logo LOTO Simulator, dan logo Nusa Safety: aset Nusa Safety.</li><li>Rekaman suara dialog personel, pemain, dan catatan K3: aset Nusa Safety.</li><li>Video pembuka: disunting Nusa Safety dari rekaman stok berlisensi gratis Magnific (Freepik), ditambah satu adegan gembok yang gambarnya dibuat dengan AI.</li><li>Musik pembuka dan lima musik latar: komposisi orisinal yang disintesis khusus untuk LOTO Simulator.</li><li>Efek audio: klip bebas royalti serta suara sintetis yang dihasilkan di browser.</li><li>Ikon, tekstur, dan P&amp;ID: dibuat secara prosedural di dalam aplikasi.</li><li>Latar Beranda dan adegan pembuka: dirender dari adegan 3D permainan ini.</li><li>Huruf antarmuka: Fredoka dan Nunito, lisensi SIL Open Font License 1.1.</li></ul>
+      <ul><li>Mesin 3D: three.js (lisensi MIT).</li><li>Model karakter pekerja, logo LOTO Simulator, dan logo Nusa Safety: aset Nusa Safety.</li><li>Rekaman suara dialog personel, pemain, dan catatan K3: aset Nusa Safety.</li><li>Musik pembuka dan lima musik latar: komposisi orisinal yang disintesis khusus untuk LOTO Simulator.</li><li>Efek audio: klip bebas royalti serta suara sintetis yang dihasilkan di browser.</li><li>Ikon, tekstur, dan P&amp;ID: dibuat secara prosedural di dalam aplikasi.</li><li>Latar Beranda dan adegan pembuka: dirender dari adegan 3D permainan ini.</li><li>Huruf antarmuka: Fredoka dan Nunito, lisensi SIL Open Font License 1.1.</li></ul>
       <h4>Batasan</h4>
       <p>Simulasi ini tidak menggantikan prosedur LOTO, sistem izin kerja, dan JSA spesifik fasilitas Anda. Gunakan sebagai pelengkap pelatihan, bukan dasar pengambilan keputusan di lapangan.</p>
       <h4>Hubungi kami</h4>
@@ -5105,25 +5107,34 @@ function showDevice(from){DEV_FROM=from||'boot';const r=deviceGuess();document.q
 document.querySelectorAll('#device .dv').forEach(b=>b.addEventListener('click',()=>{audioStart();SFX.ok();deviceApply(b.dataset.dev);
   if(b.dataset.dev==='hp'&&deviceGuess()==='hp')tcLandscape();
   if(DEV_FROM==='boot')introRun();else if(DEV_FROM==='#config'){renderConfig();showScreen('#config');}else showTitle();}));
-// ---- pembuka: video sembilan detik (video/), musik pembuka, lalu logo ----
-let INTRO=null;const INCAP=[[2.05,3.95,'identify','Kenali energinya'],[4.05,5.95,'lock','Kunci sumbernya'],[6.05,9,'clear','Pastikan aman, baru bekerja']],INEND=9,INLOGO=3.2;
+// ---- pembuka sinematik: tiga adegan 2,4 detik yang dirender mesin permainan, pas dengan ketukan musik (150 bpm), lalu logo ----
+let INTRO=null;const _i1=new THREE.Vector3(),_i2=new THREE.Vector3();
+const INSHOT=[
+  {d:2.4,a:[12.5,6.4,17.5],b:[8.6,2.5,13.2],ta:[0,7.6,-26],tb:[.6,5.6,-26],pa:[1,7.6,-26],pb:[3.4,5.6,-26],fa:54,fb:48,f:26,ap:.06,cap:['identify','Kenali energinya']},
+  {d:2.4,a:[-.72,1.62,-7.35],b:[-1.12,1.34,-7.72],ta:[-1.78,1.14,-8.5],tb:[-1.76,1.1,-8.5],pa:[-1.53,1.14,-8.5],pb:[-1.52,1.1,-8.5],fa:40,fb:36,f:.95,ap:.85,cap:['lock','Kunci sumbernya']},
+  {d:2.4,a:[7.35,1.5,2.75],b:[7.75,1.56,2.35],ta:[9.4,1.42,-.6],tb:[9.4,1.5,-.6],pa:[9.25,1.3,.8],pb:[9.3,1.42,.8],fa:42,fb:36,f:2.8,g:2.25,ap:.6,cap:['clear','Pastikan aman']}],INEND=INSHOT.reduce((s,q)=>s+q.d,0),INLOGO=3.2;
 const ease=t=>t*t*(3-2*t);
-function introVid(){const v=$('#intro .in-vid'),s='video/pembuka-'+(Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)>1500&&CFG.dev!=='hp'?1080:720)+'.mp4';if(v.dataset.s!==s){v.dataset.s=s;v.muted=true;v.defaultMuted=true;v.preload='auto';v.src=s;v.load();}return v;}
 function introRun(){if(INTRO||game.running||game.suspended)return;try{sessionStorage.setItem('loto_intro','1');}catch(e){}
-  const el=$('#intro');el.className='load';showScreen(null);if(!AUD.mute&&AC)musicGet('pembuka');const X=INTRO={s:'load',cap:-1,t0:performance.now(),wait:0};
+  const el=$('#intro');el.className='load';showScreen(null);if(!AUD.mute&&AC)musicGet('pembuka');const X=INTRO={s:'load',t:0,shot:-1,warm:0,t0:performance.now(),ev:{}};
+  const go=()=>{if(INTRO!==X)return;try{startMission(0,true);humans.forEach(h=>{h.t+=3;});scene.traverse(o=>{if(o.isSprite&&!o.userData.flame)o.visible=false;});for(const s of labels)s.visible=false;X.s='warm';}catch(e){console.warn('Pembuka dilewati',e);introEnd();}};
   if(REDUCED){introLogo(X);return;}
-  const v=introVid(),live=()=>INTRO===X&&X.s==='load';if(v.currentTime>0)v.currentTime=0;
-  const start=()=>{if(!live()||X.go)return;X.go=true;const q=v.play();if(q&&q.catch)q.catch(()=>{if(live())introLogo(X);});};
-  X.on=()=>{if(INTRO!==X)return;if(X.s==='load'){X.s='play';el.className='on';}if(X.s==='play'){X.wait=0;introMusicStop(X);introMusic(v.currentTime);}};X.hold=()=>{if(INTRO===X&&X.s==='play'&&!v.ended&&v.currentTime<INEND-.3){X.wait=performance.now();introMusicStop(X);}};X.bad=()=>{if(INTRO===X&&X.s!=='logo')introLogo(X);};
-  v.addEventListener('playing',X.on);v.addEventListener('waiting',X.hold);v.addEventListener('error',X.bad);
-  if(v.error)X.bad();else if(v.readyState>=4)start();else{v.addEventListener('canplaythrough',start,{once:true});setTimeout(start,2500);setTimeout(()=>{if(live())introLogo(X);},9000);}}
-function introLogo(X){X.s='logo';X.t0=performance.now();$('#intro').className='logo';if(!X.mu)introMusic(INEND);}
-function introCap(c){const el=$('#intro .in-cap');el.classList.remove('go');void el.offsetWidth;el.innerHTML='<i>'+ICO[c[2]]+'</i><span>'+c[3]+'</span>';el.style.setProperty('--d',(c[1]-c[0])+'s');el.classList.add('go');}
-function introTick(){const X=INTRO;if(!X)return;const v=$('#intro .in-vid');
-  if(X.s==='play'){const t=v.currentTime,i=INCAP.findIndex(c=>t>=c[0]&&t<c[1]);if(i!==X.cap){X.cap=i;if(i>=0)introCap(INCAP[i]);}if(v.ended||t>=INEND-.04||(X.wait&&performance.now()-X.wait>4000))introLogo(X);}
-  else if(X.s==='logo'&&performance.now()-X.t0>INLOGO*1000)introEnd();}
-function introEnd(){const X=INTRO;if(!X)return;introMusicEnd(X);INTRO=null;const v=$('#intro .in-vid');if(X.on){v.removeEventListener('playing',X.on);v.removeEventListener('waiting',X.hold);v.removeEventListener('error',X.bad);}v.pause();$('#intro').className='hidden';showTitle();if(ME&&!ME.complete)showProfile(true);}
-$('#intro').addEventListener('click',()=>{if(INTRO&&INTRO.s!=='load'){audioStart();introEnd();}});
+  setTimeout(()=>{if(NPC_READY)go();else{NPC_PENDING.push(go);setTimeout(()=>{if(INTRO===X&&X.s==='load')introEnd();},9000);}},260);}
+function introLogo(X){X.s='logo';X.t0=performance.now();X.ev={};$('#intro').className='logo';FX.cine=null;if(!X.mu)introMusic(INEND);}
+// pa dan pb: arah kamera pada layar tegak, supaya objek tetap di tengah bingkai yang sempit
+function introPose(i,k){const S=INSHOT[i],tg=innerHeight>innerWidth;const e=ease(clamp(k,0,1));_i1.fromArray(S.a).lerp(_i2.fromArray(S.b),e);camera.position.copy(_i1);rig.position.set(0,0,0);P.x=_i1.x;P.z=_i1.z;_i1.fromArray(tg?S.pa:S.ta).lerp(_i2.fromArray(tg?S.pb:S.tb),e);camera.lookAt(_i1);const fv=(S.fa+(S.fb-S.fa)*e)*(tg?1.35:1);if(Math.abs(camera.fov-fv)>.01){camera.fov=fv;camera.updateProjectionMatrix();}if(S.g&&FX.cine)FX.cine.f=S.f+(S.g-S.f)*e;}
+function introCap(c,d){const el=$('#intro .in-cap');el.classList.remove('go');void el.offsetWidth;el.innerHTML='<i>'+ICO[c[0]]+'</i><span>'+c[1]+'</span>';el.style.setProperty('--d',(d-.15)+'s');el.classList.add('go');}
+function introOnce(k,t,f){if(INTRO&&!INTRO.ev[k]&&INTRO.t>=t){INTRO.ev[k]=1;f();}}
+function introTick(){const X=INTRO;if(!X||X.s==='load')return;
+  // tiap sudut kamera digambar dua kali di balik layar muat supaya adegan tidak tersendat saat diputar
+  if(X.s==='warm'){const i=Math.floor(X.warm/2);if(i<INSHOT.length){introPose(i,X.warm%2);FX.cine={f:INSHOT[i].f,a:INSHOT[i].ap,cut:true};X.warm++;return;}X.s='play';X.t0=performance.now();$('#intro').className='on';introMusic(0);}
+  X.t=(performance.now()-X.t0)/1000;
+  if(X.s==='logo'){introOnce('end',INLOGO,introEnd);return;}
+  let t=X.t,i=0;while(i<INSHOT.length&&t>=INSHOT[i].d){t-=INSHOT[i].d;i++;}
+  if(i>=INSHOT.length){introLogo(X);return;}
+  const S=INSHOT[i];if(i!==X.shot){X.shot=i;X.ev={};FX.cine={f:S.f,a:S.ap,cut:true};introCap(S.cap,S.d-t);if(i===2)humans.forEach(q=>{if(q.R){q.rt='wave';q.u=0;q.dur=4;}});}
+  introPose(i,t/S.d);X.t=t;if(i===1){introOnce('off',.4,()=>{st.o.brk1.on=false;SFX.breaker();});introOnce('lock',1.2,()=>{st.o.brk1.locked=true;attachLock('brk1');SFX.lock();});}}
+function introEnd(){const X=INTRO;if(!X)return;introMusicEnd(X);INTRO=null;FX.cine=null;$('#intro').className='hidden';try{resetWorld();}catch(e){}st=null;mission=null;camera.fov=FOV0;camera.updateProjectionMatrix();showTitle();if(ME&&!ME.complete)showProfile(true);}
+$('#intro').addEventListener('click',()=>{if(INTRO&&INTRO.s!=='load'&&INTRO.s!=='warm'){audioStart();introEnd();}});
 window.addEventListener('keydown',e=>{if(!INTRO)return;e.stopPropagation();if(e.code==='Tab')return;e.preventDefault();if(INTRO.s==='play'||INTRO.s==='logo')introEnd();},true);
 function bootFlow(){if(/reset=/.test(location.hash))return;if(!CFG.dev){showDevice('boot');return;}let seen=null;try{seen=sessionStorage.getItem('loto_intro');}catch(e){seen='1';}if(!seen){const ua=navigator.userActivation;if(ua&&!ua.hasBeenActive&&!AUD.mute)introGate();else introRun();}}
 // ---- tombol sudut beranda ----
@@ -5228,7 +5239,7 @@ const BGM=[{k:'pagi-ceria',n:'Pagi Ceria',d:'ukulele, siulan, tepuk tangan',L:68
 function bgmCur(){return CFG.bgm==='off'?null:(BGM.find(x=>x.k===CFG.bgm)||BGM[0]);}
 function bgmVol(){return clamp(CFG.bgmVol==null?.6:+CFG.bgmVol,0,1);}
 function musicGet(k){if(BGMX.buf[k])return Promise.resolve(BGMX.buf[k]);if(BGMX.req[k])return BGMX.req[k];const c=getAC();if(!c||location.protocol==='file:')return Promise.resolve(null);
-  return BGMX.req[k]=fetch('musik/'+k+'.mp3'+(k==='pembuka'?'?v=42':'')).then(r=>{if(!r.ok)throw new Error('musik '+r.status);return r.arrayBuffer();}).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{delete BGMX.req[k];BGMX.buf[k]=b;for(const q in BGMX.buf)if(q!==k&&q!=='pembuka'&&(!BGMX.on||BGMX.on.k!==q))delete BGMX.buf[q];return b;}).catch(e=>{delete BGMX.req[k];BGMX.err=(BGMX.err||0)+1;console.warn('Musik tidak termuat',k,e&&e.message);return null;});}
+  return BGMX.req[k]=fetch('musik/'+k+'.mp3'+(k==='pembuka'?'?v=44':'')).then(r=>{if(!r.ok)throw new Error('musik '+r.status);return r.arrayBuffer();}).then(a=>new Promise((ok,no)=>c.decodeAudioData(a,ok,no))).then(b=>{delete BGMX.req[k];BGMX.buf[k]=b;for(const q in BGMX.buf)if(q!==k&&q!=='pembuka'&&(!BGMX.on||BGMX.on.k!==q))delete BGMX.buf[q];return b;}).catch(e=>{delete BGMX.req[k];BGMX.err=(BGMX.err||0)+1;console.warn('Musik tidak termuat',k,e&&e.message);return null;});}
 function musicStop(f){const h=BGMX.on;if(!h)return;BGMX.on=null;const c=AC;h.g.gain.cancelScheduledValues(c.currentTime);h.g.gain.setTargetAtTime(0,c.currentTime,f||.35);setTimeout(()=>{try{h.s.stop();}catch(e){}},(f||.35)*5000+100);}
 function musicStart(t,b){const c=AC,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.loop=true;s.loopStart=Math.min(.5,b.duration/4);s.loopEnd=Math.min(b.duration,s.loopStart+t.L);g.gain.value=0;s.connect(g);g.connect(AX.master);s.start(0,s.loopStart);BGMX.on={k:t.k,s,g};}
 function bgmTick(){if(!AC||!AX||AC.state!=='running')return;const t=bgmCur();const want=!INTRO&&t&&(game.running||BGMX.prev>performance.now());
@@ -5247,9 +5258,8 @@ $('#p-music').addEventListener('click',()=>{const L=BGM.map(t=>t.k).concat('off'
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden){if(AC.state==='running'){BGMX.hid=true;AC.suspend().catch(()=>{});}}else if(BGMX.hid){BGMX.hid=false;AC.resume().catch(()=>{});}});
 // ---- musik pembuka ----
 function introMusic(at){const X=INTRO;if(!X||AUD.mute)return;const c=getAC();if(!c)return;const M=X.mu={t0:performance.now()-at*1000};musicGet('pembuka').then(b=>{if(INTRO!==X||X.mu!==M||!b)return;const o=(performance.now()-X.mu.t0)/1000;if(o>b.duration-1)return;const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=.9;s.connect(g);g.connect(AX.master);s.start(0,Math.max(0,o));X.mu.s=s;X.mu.g=g;});}
-function introMusicStop(X){const m=X.mu;X.mu=null;if(m&&m.g){m.g.gain.setTargetAtTime(0,AC.currentTime,.04);setTimeout(()=>{try{m.s.stop();}catch(e){}},300);}}
 function introMusicEnd(X){const m=X&&X.mu;if(!m||!m.g)return;const done=X.s==='logo'&&(performance.now()-X.t0)>2500;m.g.gain.setTargetAtTime(0,AC.currentTime+(done?.5:0),done?.35:.12);setTimeout(()=>{try{m.s.stop();}catch(e){}},done?2600:900);}
-function introGate(){const el=$('#intro');el.className='load gate';if(!REDUCED)introVid();}
+function introGate(){const el=$('#intro');el.className='load gate';}
 $('#intro').addEventListener('click',()=>{const el=$('#intro');if(!INTRO&&el.classList.contains('gate')){audioStart();SFX.ok();introRun();}});
 window.addEventListener('keydown',e=>{const el=$('#intro');if(INTRO||!el.classList.contains('gate')||(e.code!=='Enter'&&e.code!=='Space'))return;e.preventDefault();e.stopPropagation();audioStart();SFX.ok();introRun();},true);
 // ===================== v4.3: personel berjalan ke titik tugas lalu benar-benar mengerjakannya =====================
@@ -5418,10 +5428,10 @@ function loop(now){const rawDt=(now-last)/1000;const dt=Math.min(.05,rawDt);last
     if(st.release){st.alarmT+=dt;if(st.alarmT>2.2){st.alarmT=0;SFX.alarm();}}
     hudT+=dt;if(hudT>.25){hudT=0;$('#timer').textContent=fmtTime(st.time);ambUpdate();sndTick();}}
   else if(!game.running&&AMB.ready&&hudT<1){hudT+=dt;if(hudT>=1)ambUpdate();}
-  if(INTRO){introTick();return;}
+  if(INTRO)animHumans(dt,now/1000);
   if(game.running)dutyFrame(dt,now/1000);
   if(PENDING_DIL&&game.running&&!game.paused&&!dlg&&!menuOpen&&!PICK&&st&&!st.broken&&!docsOpen()&&!VR.docsOpen&&!VR.menuId)runDilemma();
-  dialogFocus(dt);updateCamera();if(mission)updateLabels();if(game.running&&!game.paused&&st)hudTick(dt);guideTick(dt);if(dlg)placeBubble();syncVisuals(dt);updateHover();if(VR.active&&game.running&&st)vrUpdate(dt);
+  if(INTRO)introTick();else{dialogFocus(dt);updateCamera();if(mission)updateLabels();if(game.running&&!game.paused&&st)hudTick(dt);}guideTick(dt);if(dlg)placeBubble();syncVisuals(dt);updateHover();if(VR.active&&game.running&&st)vrUpdate(dt);
   if(renderer.shadowMap.enabled&&!VR.active){if(SHF++%Q().every===0)renderer.shadowMap.needsUpdate=true;}else renderer.shadowMap.needsUpdate=true;
   if(VR.active&&!renderer.xr.isPresenting){const w=window.innerWidth,hh=window.innerHeight;camera.updateMatrixWorld();VR.stereo.update(camera);renderer.setScissorTest(true);renderer.setScissor(0,0,w/2,hh);renderer.setViewport(0,0,w/2,hh);renderer.render(scene,VR.stereo.cameraL);renderer.setScissor(w/2,0,w/2,hh);renderer.setViewport(w/2,0,w/2,hh);renderer.render(scene,VR.stereo.cameraR);renderer.setScissorTest(false);renderer.setViewport(0,0,w,hh);}else if(!SCREEN_OPAQUE||game.running&&!game.paused){if(GB.dirty)worldLight();sceneRender(dt);}}
 renderer.setAnimationLoop(loop);
